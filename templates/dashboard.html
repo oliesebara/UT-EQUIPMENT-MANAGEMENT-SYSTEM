@@ -7,6 +7,52 @@
 
 <style>
     @import url("{{ url_for('static', filename='css/dashboard_analytics.css') }}");
+
+    .live-date-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .live-date-icon {
+        flex: 0 0 auto;
+        font-size: 18px;
+        line-height: 1;
+    }
+
+    .live-date-content {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+    }
+
+    .live-date-content strong {
+        font-size: 15px;
+        line-height: 1.3;
+        font-weight: 700;
+    }
+
+    .live-date-content time {
+        color: #778195;
+        font-size: 13px;
+        line-height: 1.3;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 600px) {
+        .live-date-chip {
+            width: 100%;
+            padding: 10px 12px;
+        }
+
+        .live-date-content strong {
+            font-size: 13px;
+        }
+    }
 </style>
 
 <!-- DATA DASHBOARD UNTUK JAVASCRIPT -->
@@ -33,8 +79,12 @@
         </p>
     </div>
 
-    <div class="date-chip">
-        ▦ &nbsp; {{ today }}
+    <div class="date-chip live-date-chip" aria-label="Tanggal dan waktu saat ini">
+        <span class="live-date-icon" aria-hidden="true">▦</span>
+        <span class="live-date-content">
+            <strong id="live-date">Memuat tanggal...</strong>
+            <time id="live-time" aria-live="off">Memuat waktu...</time>
+        </span>
     </div>
 </div>
 
@@ -359,6 +409,41 @@
     <span>•</span>
     Prototype pengembangan internal
 </footer>
+
+<!-- LIVE DATE & TIME - WIB -->
+<script>
+(() => {
+    const dateElement = document.getElementById("live-date");
+    const timeElement = document.getElementById("live-time");
+
+    if (!dateElement || !timeElement) return;
+
+    const dateFormatter = new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Jakarta",
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+    });
+
+    const timeFormatter = new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+    });
+
+    function updateLiveDateTime() {
+        const now = new Date();
+        dateElement.textContent = dateFormatter.format(now);
+        timeElement.textContent = timeFormatter.format(now) + " WIB";
+    }
+
+    updateLiveDateTime();
+    window.setInterval(updateLiveDateTime, 1000);
+})();
+</script>
 
 <!-- JAVASCRIPT DASHBOARD -->
 <script>
