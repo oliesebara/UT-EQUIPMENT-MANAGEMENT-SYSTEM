@@ -437,7 +437,8 @@
     function updateLiveDateTime() {
         const now = new Date();
         dateElement.textContent = dateFormatter.format(now);
-        timeElement.textContent = timeFormatter.format(now) + " WIB";
+        timeElement.textContent =
+    timeFormatter.format(now).replace(/\./g, ":") + " WIB";
     }
 
     updateLiveDateTime();
