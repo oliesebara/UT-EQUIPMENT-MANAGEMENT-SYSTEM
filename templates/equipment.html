@@ -15,10 +15,14 @@
             <p>Kelola dan pantau informasi unit alat berat.</p>
         </div>
 
-        <a href="{{ url_for('equipment_create') }}"
-           class="equipment-btn equipment-btn-primary">
-            + Tambah Unit
-        </a>
+        {% if current_user and current_user["role"] == "Admin" %}
+        <div class="equipment-heading-actions">
+            <a href="{{ url_for('equipment_create') }}"
+               class="equipment-btn equipment-btn-primary">
+                + Tambah Unit
+            </a>
+        </div>
+        {% endif %}
     </div>
 
     <!-- FLASH MESSAGE -->
@@ -31,6 +35,29 @@
             {% endfor %}
         {% endif %}
     {% endwith %}
+
+    {% if current_user and current_user["role"] == "Admin" %}
+    <!-- ADMIN CSV IMPORT -->
+    <div class="equipment-panel equipment-import-panel">
+        <div class="equipment-panel-header">
+            <div>
+                <h2>Import Data Equipment</h2>
+                <p>Unggah file CSV untuk menambahkan banyak unit sekaligus.</p>
+            </div>
+        </div>
+        <form method="POST" action="{{ url_for('equipment_import') }}"
+              enctype="multipart/form-data" class="equipment-filter">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="file" name="csv_file" accept=".csv,text/csv"
+                   class="equipment-input" required>
+            <button type="submit" class="equipment-btn equipment-btn-primary"
+                    onclick="return confirm('Import data dari file CSV ini? Data dengan kode unit yang sudah ada akan dilewati.')">
+                Import CSV
+            </button>
+            <span class="equipment-unit-name">Hanya Admin yang dapat melakukan import. Semua pengguna dapat melihat hasilnya.</span>
+        </form>
+    </div>
+    {% endif %}
 
     <!-- SUMMARY CARDS -->
     <div class="equipment-summary">
@@ -180,6 +207,7 @@
                                     Detail
                                 </a>
 
+                                {% if current_user and current_user["role"] == "Admin" %}
                                 <a href="{{ url_for('equipment_edit', equipment_id=unit.id) }}"
                                    class="equipment-action-link">
                                     Edit
@@ -188,13 +216,12 @@
                                 <form method="POST"
                                       action="{{ url_for('equipment_delete', equipment_id=unit.id) }}"
                                       onsubmit="return confirm('Yakin ingin menghapus unit {{ unit.unit_code }}?')">
-
-                                    <button type="submit"
-                                            class="equipment-action-link delete">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                    <button type="submit" class="equipment-action-link delete">
                                         Hapus
                                     </button>
-
                                 </form>
+                                {% endif %}
 
                             </div>
                         </td>
