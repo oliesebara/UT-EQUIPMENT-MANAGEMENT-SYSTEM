@@ -30,7 +30,8 @@
             gap: 0;
             color: #202b36;
             font-family: Arial, sans-serif;
-            margin-left: -40px !important;
+            margin-left: 0 !important;
+            min-width: 0;
         }
 
         .topbar-title .brand-mark {
@@ -288,7 +289,10 @@
             }
         }
     </style>
-</head>
+
+    <!-- RESPONSIVE OVERRIDES: loaded last to prevent layout collisions -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+ </head>
 
 <body>
 

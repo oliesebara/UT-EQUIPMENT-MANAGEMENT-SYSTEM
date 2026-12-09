@@ -1,0 +1,168 @@
+/* =========================================================
+   BARA INDUSTRIES - GLOBAL RESPONSIVE LAYOUT
+   Shared layout fixes for desktop, tablet and mobile.
+   Loaded after every module stylesheet intentionally.
+========================================================= */
+
+:root { color-scheme: light; }
+html { width: 100%; min-height: 100%; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body { width: 100%; min-width: 320px; min-height: 100vh; overflow-x: clip; }
+*, *::before, *::after { box-sizing: border-box; }
+img, video, canvas, iframe, svg { max-width: 100%; }
+
+/* Desktop header: avoid title colliding with menu/profile. */
+.main { min-width: 0; }
+.topbar { min-width: 0; gap: 14px; }
+.topbar-title { min-width: 0; flex: 0 1 auto; margin-left: 0 !important; overflow: hidden; }
+.topbar-title .brand-text { min-width: 0; }
+.topbar-title .brand-text strong { white-space: nowrap; }
+.topbar-right { min-width: 0; flex: 0 0 auto; }
+.menu-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    flex: 0 0 38px; width: 38px; height: 38px; padding: 0;
+    border: 0; border-radius: 9px; background: transparent;
+    color: #202b36; cursor: pointer;
+}
+.menu-toggle::before { content: "☰"; display: block; font-size: 22px; line-height: 1; }
+.menu-toggle:hover { background: #f3f4f6; }
+
+/* Prevent long module content from stretching the whole viewport. */
+.content, .content > *, .main, .equipment-page, .ticket-page,
+.komtrax-page, .sr-page, .catalog-layout, .catalog-toolbar,
+.page-heading, .ticket-heading, .komtrax-heading, .sr-heading,
+.panel, .equipment-panel, .reset-page, .reset-grid,
+.order-form, .promo-form, .ticket-form, .komtrax-form { min-width: 0; }
+.content { width: 100%; }
+button, input, select, textarea { max-width: 100%; }
+input, select, textarea { min-width: 0; }
+
+/* Tables scroll inside their own wrappers, never the page. */
+.equipment-table-wrapper, .komtrax-table-wrap, .ticket-table-wrap,
+.promo-table-wrap, .order-table-wrap, .spare-table-wrap,
+.sr-table-wrap, .table-responsive, .table-wrap, .data-table-wrap {
+    max-width: 100%; overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+}
+table { max-width: 100%; }
+
+/* Mid-size laptops and tablets. */
+@media (max-width: 1100px) {
+    .content { padding-left: 20px; padding-right: 20px; }
+    .stat-grid, .equipment-summary, .order-stats, .notification-stats,
+    .promo-stats, .sr-stats, .ticket-stats, .komtrax-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 721px) and (max-width: 980px) {
+    .topbar { padding-left: 18px; padding-right: 18px; gap: 9px; }
+    .topbar-title .brand-text strong { font-size: 17px !important; }
+    .topbar-title .brand-text small { font-size: 7px !important; letter-spacing: .8px !important; }
+    .topbar-right { gap: 10px; }
+    .profile-trigger { gap: 6px; padding-left: 4px; padding-right: 4px; }
+    .profile-trigger .profile-name { max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
+    .content { padding: 20px 16px; }
+    .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Mobile navigation and page layout. */
+@media (max-width: 720px) {
+    html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+    body.sidebar-open { overflow: hidden; touch-action: none; }
+    .sidebar {
+        position: fixed; inset: 0 auto 0 0; width: min(285px, 86vw);
+        height: 100vh; height: 100dvh; max-height: 100dvh;
+        z-index: 1001; transform: translateX(-105%);
+        transition: transform .24s ease; box-shadow: 8px 0 28px rgba(0,0,0,.16);
+        padding-bottom: env(safe-area-inset-bottom); overscroll-behavior: contain;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .brand { height: 92px; min-height: 92px; padding: 12px 18px; }
+    .brand img { max-height: 66px; }
+    .nav-menu { min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 24px; }
+    .sidebar-backdrop {
+        display: block; position: fixed; inset: 0; z-index: 1000;
+        background: rgba(15,23,42,.44); opacity: 0; visibility: hidden;
+        pointer-events: none; transition: opacity .2s ease, visibility .2s ease;
+    }
+    .sidebar-backdrop.show { opacity: 1; visibility: visible; pointer-events: auto; }
+    .main { width: 100%; min-width: 0; margin-left: 0 !important; }
+    .topbar {
+        position: sticky; top: 0; z-index: 50; width: 100%;
+        height: 62px; min-height: 62px; padding: 0 11px; gap: 7px;
+    }
+    .menu-toggle { flex-basis: 36px; width: 36px; height: 36px; }
+    .topbar-title { flex: 1 1 auto; margin: 0 !important; }
+    .topbar-title .brand-text strong { font-size: clamp(13px, 3.8vw, 16px) !important; letter-spacing: .1px !important; }
+    .topbar-title .brand-text small { font-size: 6px !important; letter-spacing: .65px !important; }
+    .topbar-right { gap: 7px; }
+    .topbar-right .divider { height: 24px; }
+    .profile-trigger { gap: 4px; padding: 4px; }
+    .profile-trigger .profile-name, .profile-trigger .profile-role { display: none !important; }
+    .topbar .topbar-right .profile img.auth-avatar {
+        width: 34px !important; height: 34px !important; min-width: 34px !important;
+        min-height: 34px !important; max-width: 34px !important; max-height: 34px !important;
+        flex-basis: 34px !important;
+    }
+    .profile-dropdown { position: fixed; top: 68px; right: 10px; width: min(320px, calc(100vw - 20px)); max-width: calc(100vw - 20px); }
+    .notification-dropdown { position: fixed !important; top: 66px !important; right: 8px !important; left: auto !important; width: min(360px, calc(100vw - 16px)) !important; max-width: calc(100vw - 16px) !important; }
+    .content { width: 100%; max-width: 100%; padding: 16px 12px calc(26px + env(safe-area-inset-bottom)); margin: 0; }
+
+    .welcome-row, .page-heading, .ticket-heading, .komtrax-heading, .sr-heading,
+    .catalog-toolbar, .reset-heading { align-items: stretch; flex-direction: column; gap: 12px; }
+    .welcome-row h1 { font-size: clamp(20px, 5.5vw, 24px); line-height: 1.25; overflow-wrap: anywhere; }
+    .page-heading h1, .ticket-heading h1, .komtrax-heading h1, .sr-heading h1 { font-size: 23px; line-height: 1.25; }
+    .date-chip { max-width: 100%; white-space: normal; }
+
+    .stat-grid, .equipment-summary, .order-stats, .notification-stats,
+    .promo-stats, .sr-stats, .ticket-stats, .komtrax-stats,
+    .analytics-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .chart-grid, .bottom-grid { grid-template-columns: minmax(0, 1fr); }
+    .panel, .equipment-panel, .reset-panel { min-width: 0; padding: 13px; }
+    .status-content { flex-direction: column; min-width: 0; }
+    .legend { width: 100%; min-width: 0; }
+    .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .filter-bar, .promo-filter, .ticket-filter, .komtrax-filter,
+    .sr-filter, .search-form { display: flex; flex-direction: column; align-items: stretch; width: 100%; }
+    .filter-bar > *, .promo-filter > *, .ticket-filter > *, .komtrax-filter > *,
+    .sr-filter > *, .search-form > * { width: 100%; min-width: 0 !important; max-width: 100%; }
+    .search-form input { flex: none; }
+
+    .catalog-layout { grid-template-columns: minmax(0, 1fr); }
+    .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .product-image { height: 125px; }
+    .detail-card { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 16px; }
+    .detail-image { min-height: 200px; }
+
+    .equipment-table, .komtrax-table, .ticket-table, .promo-table,
+    .sr-table, .spare-table, .orders-table { min-width: 760px; }
+    .equipment-table-wrapper, .komtrax-table-wrap, .ticket-table-wrap,
+    .promo-table-wrap, .order-table-wrap, .spare-table-wrap,
+    .sr-table-wrap, .table-responsive, .table-wrap, .data-table-wrap {
+        width: 100%; max-width: 100%; overflow-x: auto;
+    }
+    .equipment-form-grid, .promo-form-grid, .ticket-form-grid,
+    .komtrax-form-grid, .order-form-grid, .detail-grid, .promo-detail-grid,
+    .ticket-detail-grid, .ticket-meta-grid { grid-template-columns: minmax(0, 1fr); }
+    .equipment-form-group.full, .promo-form-wide, .ticket-form-wide, .komtrax-form-wide { grid-column: auto; }
+    .equipment-form-actions, .promo-form-actions, .promo-detail-actions { flex-wrap: wrap; }
+    .equipment-form-actions > *, .promo-form-actions > * { flex: 1 1 140px; }
+    .reset-page { padding: 12px 0 28px; }
+    .reset-grid { grid-template-columns: minmax(0, 1fr); }
+
+    .flash-stack, .flash-message, .equipment-alert { max-width: 100%; overflow-wrap: anywhere; }
+    footer { padding-bottom: 18px; }
+}
+
+@media (max-width: 390px) {
+    .topbar { padding-left: 7px; padding-right: 7px; gap: 5px; }
+    .topbar-title .brand-text strong { font-size: 12px !important; }
+    .topbar-title .brand-text small { font-size: 5px !important; letter-spacing: .35px !important; }
+    .topbar-right { gap: 4px; }
+    .content { padding-left: 9px; padding-right: 9px; }
+    .stat-card { padding: 10px; gap: 7px; }
+    .stat-card h2 { font-size: 20px; }
+    .product-grid { gap: 7px; }
+}
