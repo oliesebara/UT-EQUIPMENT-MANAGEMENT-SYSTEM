@@ -254,6 +254,15 @@
         }
 
         @media(max-width: 600px) {
+            .topbar .topbar-title {
+                margin-left: 0 !important;
+                min-width: 0;
+            }
+
+            .topbar .topbar-title .brand-text strong {
+                white-space: nowrap;
+            }
+
             .profile-dropdown {
                 right: -5px;
             }
@@ -399,6 +408,7 @@
 
     </aside>
 
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
 
     <!-- MAIN CONTENT -->
     <main class="main">
@@ -652,9 +662,36 @@
     <!-- JAVASCRIPT -->
     <script>
 
-        // SIDEBAR TOGGLE
-        document.getElementById('menuToggle')?.addEventListener('click', () => {
-            document.getElementById('sidebar')?.classList.toggle('open');
+        // SIDEBAR TOGGLE - MOBILE
+        const sidebar = document.getElementById('sidebar');
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+
+        function closeSidebar() {
+            sidebar?.classList.remove('open');
+            sidebarBackdrop?.classList.remove('show');
+            menuToggle?.setAttribute('aria-expanded', 'false');
+            document.body.classList.remove('sidebar-open');
+        }
+
+        menuToggle?.addEventListener('click', () => {
+            const isOpen = sidebar?.classList.toggle('open') || false;
+            sidebarBackdrop?.classList.toggle('show', isOpen);
+            menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            document.body.classList.toggle('sidebar-open', isOpen);
+        });
+
+        sidebarBackdrop?.addEventListener('click', closeSidebar);
+        sidebar?.querySelectorAll('.nav-item').forEach((item) => {
+            item.addEventListener('click', closeSidebar);
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeSidebar();
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 720) closeSidebar();
         });
 
 

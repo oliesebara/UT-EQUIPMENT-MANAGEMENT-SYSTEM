@@ -719,3 +719,313 @@ footer span {
 .topbar-right .profile span {
     white-space: nowrap;
 }
+
+
+/* =========================================
+   MOBILE RESPONSIVE IMPROVEMENTS
+   BARA INDUSTRIES
+========================================= */
+html {
+    min-height: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.main {
+    min-width: 0;
+    width: calc(100% - 252px);
+}
+
+.content {
+    min-width: 0;
+    width: 100%;
+}
+
+.menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    color: #202b36;
+    padding: 0;
+}
+
+.menu-toggle::before {
+    content: "☰";
+    font-size: 22px;
+    line-height: 1;
+}
+
+.menu-toggle:hover {
+    background: #f3f4f6;
+}
+
+.sidebar-backdrop {
+    display: none;
+}
+
+@media (max-width: 720px) {
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    body.sidebar-open {
+        overflow: hidden;
+        touch-action: none;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        height: 100dvh;
+        max-height: 100dvh;
+        width: min(285px, 84vw);
+        padding-bottom: env(safe-area-inset-bottom);
+        z-index: 1001;
+        transform: translateX(-105%);
+        transition: transform .24s ease;
+        overscroll-behavior: contain;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .brand {
+        min-height: 92px;
+        height: 92px;
+        padding: 12px 18px;
+    }
+
+    .brand img {
+        max-height: 66px;
+    }
+
+    .nav-menu {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 24px;
+    }
+
+    .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: rgba(15, 23, 42, .42);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity .2s ease, visibility .2s ease;
+    }
+
+    .sidebar-backdrop.show {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .main {
+        width: 100%;
+        min-width: 0;
+        margin-left: 0;
+    }
+
+    .topbar {
+        position: sticky;
+        top: 0;
+        height: 62px;
+        min-height: 62px;
+        padding: 0 12px;
+        gap: 8px;
+        z-index: 50;
+    }
+
+    .topbar-title {
+        min-width: 0;
+        margin-left: 0 !important;
+        overflow: hidden;
+    }
+
+    .topbar-title .brand-text strong {
+        font-size: clamp(13px, 3.8vw, 16px) !important;
+        letter-spacing: .1px !important;
+    }
+
+    .topbar-title .brand-text small {
+        font-size: 6px !important;
+        letter-spacing: .8px !important;
+    }
+
+    .topbar-right {
+        flex: 0 0 auto;
+        gap: 9px;
+    }
+
+    .topbar-right .divider {
+        height: 24px;
+    }
+
+    .notification-bell {
+        min-width: 34px;
+        min-height: 38px;
+    }
+
+    .profile-trigger {
+        gap: 4px;
+        padding: 4px;
+    }
+
+    .topbar .topbar-right .profile img.auth-avatar {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        min-height: 34px !important;
+        max-width: 34px !important;
+        max-height: 34px !important;
+        flex-basis: 34px !important;
+    }
+
+    .profile-trigger .profile-name,
+    .profile-trigger .profile-role {
+        display: none !important;
+    }
+
+    .profile-dropdown {
+        position: fixed;
+        top: 68px;
+        right: 10px;
+        width: min(320px, calc(100vw - 20px));
+        max-width: calc(100vw - 20px);
+    }
+
+    .content {
+        padding: 17px 12px calc(24px + env(safe-area-inset-bottom));
+        overflow-x: clip;
+    }
+
+    .welcome-row {
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .welcome-row h1 {
+        font-size: clamp(20px, 5.5vw, 24px);
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .date-chip {
+        max-width: 100%;
+        white-space: normal;
+        padding: 10px 12px;
+    }
+
+    .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .stat-card {
+        min-width: 0;
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .stat-icon {
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+
+    .stat-card h2 {
+        font-size: 21px;
+    }
+
+    .stat-card p,
+    .stat-card small {
+        overflow-wrap: anywhere;
+    }
+
+    .chart-grid,
+    .bottom-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .panel {
+        min-width: 0;
+        padding: 13px;
+    }
+
+    .status-content {
+        min-width: 0;
+        gap: 10px;
+    }
+
+    .donut-wrap {
+        width: min(190px, 60vw);
+        height: min(190px, 60vw);
+    }
+
+    .legend {
+        min-width: 0;
+    }
+
+    .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    img, canvas, svg {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .topbar {
+        padding: 0 8px;
+        gap: 5px;
+    }
+
+    .topbar-right {
+        gap: 5px;
+    }
+
+    .topbar-title .brand-text strong {
+        font-size: 12px !important;
+    }
+
+    .topbar-title .brand-text small {
+        font-size: 5px !important;
+        letter-spacing: .5px !important;
+    }
+
+    .content {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .stat-card {
+        display: block;
+    }
+
+    .stat-icon {
+        margin-bottom: 8px;
+    }
+}
