@@ -1,0 +1,89 @@
+
+{% extends "base.html" %}
+
+{% block title %}Selesaikan Maintenance | UT Equipment Monitor{% endblock %}
+
+{% block content %}
+<style>
+.maintenance-form-page{max-width:850px;margin:0 auto;padding:24px}
+.maintenance-form-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:24px}
+.maintenance-fields{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.maintenance-field{display:flex;flex-direction:column;gap:7px}
+.maintenance-field.full{grid-column:1/-1}
+.maintenance-field input,.maintenance-field textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #d6dbe1;border-radius:8px;font:inherit}
+.maintenance-actions{display:flex;gap:10px;margin-top:20px}
+.maintenance-btn{border:0;border-radius:8px;padding:11px 16px;text-decoration:none;cursor:pointer;background:#eef0f3;color:#273142}
+.maintenance-primary{background:#f5a623;color:#191919;font-weight:700}
+@media(max-width:600px){.maintenance-form-page{padding:14px}.maintenance-fields{grid-template-columns:1fr}.maintenance-field.full{grid-column:auto}}
+</style>
+
+<div class="maintenance-form-page">
+    <div class="maintenance-form-card">
+
+        <h1>Selesaikan Maintenance</h1>
+
+        <p>
+            <strong>{{ schedule.unit_code }} — {{ schedule.unit_name }}</strong>
+        </p>
+
+        <p style="color:#77808c">
+            {{ schedule.maintenance_type }}
+            · Jadwal {{ schedule.scheduled_date }}
+        </p>
+
+        <form method="post">
+
+            <div class="maintenance-fields">
+
+                <div class="maintenance-field">
+                    <label>Tanggal Pelaksanaan *</label>
+                    <input type="date"
+                           name="maintenance_date"
+                           required
+                           value="{{ form_data.maintenance_date or today }}">
+                </div>
+
+                <div class="maintenance-field">
+                    <label>Teknisi / PIC *</label>
+                    <input name="technician"
+                           required
+                           value="{{ form_data.technician or '' }}"
+                           placeholder="Nama teknisi">
+                </div>
+
+                <div class="maintenance-field">
+                    <label>Biaya (opsional)</label>
+                    <input type="number"
+                           name="cost"
+                           min="0"
+                           step="0.01"
+                           value="{{ form_data.cost or '0' }}"
+                           placeholder="0">
+                </div>
+
+                <div class="maintenance-field full">
+                    <label>Hasil / Catatan Pekerjaan</label>
+                    <textarea name="description"
+                              rows="4">{{ form_data.description or schedule.description or '' }}</textarea>
+                </div>
+
+            </div>
+
+            <div class="maintenance-actions">
+                <button class="maintenance-btn maintenance-primary"
+                        type="submit"
+                        onclick="return confirm('Simpan sebagai maintenance selesai dan catat riwayat?')">
+                    Simpan Penyelesaian
+                </button>
+
+                <a class="maintenance-btn"
+                   href="{{ url_for('maintenance') }}">
+                    Batal
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+{% endblock %}

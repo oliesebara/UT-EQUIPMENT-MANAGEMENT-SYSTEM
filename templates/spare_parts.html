@@ -1,0 +1,166 @@
+
+{% extends "base.html" %}
+
+{% block title %}Spare Parts Inventory - UT Equipment Monitor{% endblock %}
+
+{% block content %}
+
+<div class="spare-page">
+
+    <div class="spare-heading">
+        <div>
+            <h1>Spare Parts Inventory</h1>
+            <p>Kelola persediaan suku cadang yang terhubung dengan katalog KlikUT.</p>
+            <small>
+                Catatan: data stok dapat berupa simulasi dan belum tentu mencerminkan stok aktual perusahaan.
+            </small>
+        </div>
+
+        <a class="spare-btn primary" href="{{ url_for('spare_part_create') }}">
+            + Tambah Spare Part
+        </a>
+    </div>
+
+    <div class="spare-stats">
+
+        <div class="spare-stat">
+            <span>Total Spare Part</span>
+            <strong>{{ summary.total }}</strong>
+        </div>
+
+        <div class="spare-stat">
+            <span>Stok Menipis</span>
+            <strong>{{ summary.low }}</strong>
+        </div>
+
+        <div class="spare-stat">
+            <span>Stok Habis</span>
+            <strong>{{ summary.out }}</strong>
+        </div>
+
+    </div>
+
+    <form class="spare-filter" method="get">
+
+        <input
+            type="text"
+            name="q"
+            value="{{ q }}"
+            placeholder="Cari nama produk atau part number..."
+        >
+
+        <select name="brand">
+            <option value="">Semua Brand</option>
+
+            {% for b in brands %}
+                <option value="{{ b }}" {% if brand == b %}selected{% endif %}>
+                    {{ b }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="stock_status">
+            <option value="">Semua Status Stok</option>
+
+            {% for s in ['Aman', 'Menipis', 'Habis'] %}
+                <option value="{{ s }}" {% if stock_status == s %}selected{% endif %}>
+                    {{ s }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button class="spare-btn primary" type="submit">
+            Cari
+        </button>
+
+        <a class="spare-btn app-reset-link" href="{{ url_for('spare_parts') }}" data-app-reset="true">
+            Reset
+        </a>
+
+    </form>
+
+    <div class="spare-table-wrap">
+
+        <table class="spare-table">
+
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Part Number</th>
+                    <th>Nama Spare Part</th>
+                    <th>Brand</th>
+                    <th>Stok</th>
+                    <th>Minimum</th>
+                    <th>Lokasi</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in items %}
+
+                    <tr>
+                        <td>{{ loop.index }}</td>
+
+                        <td>{{ item.part_number or '-' }}</td>
+
+                        <td>{{ item.part_name or '-' }}</td>
+
+                        <td>{{ item.brand or '-' }}</td>
+
+                        <td>{{ item.stock_quantity }}</td>
+
+                        <td>{{ item.minimum_stock }}</td>
+
+                        <td>{{ item.storage_location or '-' }}</td>
+
+                        <td>
+                            <span class="stock-pill {{ item.stock_status|lower }}">
+                                {{ item.stock_status }}
+                            </span>
+                        </td>
+
+                        <td class="spare-actions">
+
+                            <a
+                                class="spare-btn small"
+                                href="{{ url_for('spare_part_edit', item_id=item.id) }}"
+                            >
+                                Edit
+                            </a>
+
+                            <form
+                                method="post"
+                                action="{{ url_for('spare_part_delete', item_id=item.id) }}"
+                                onsubmit="return confirm('Hapus item ini dari inventaris? Produk katalog tidak akan terhapus.');"
+                            >
+                                <button class="spare-btn small danger" type="submit">
+                                    Hapus
+                                </button>
+                            </form>
+
+                        </td>
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="9" class="spare-empty">
+                            Belum ada spare part di inventaris.
+                            Klik “Tambah Spare Part” untuk memilih produk dari katalog.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

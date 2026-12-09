@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block title %}Form Maintenance | UT Equipment Monitor{% endblock %}
+
+{% block content %}
+<style>
+.maintenance-form-page{max-width:850px;margin:0 auto;padding:24px}
+.maintenance-form-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:24px}
+.maintenance-form{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.maintenance-field{display:flex;flex-direction:column;gap:7px}
+.maintenance-field.full{grid-column:1/-1}
+.maintenance-field input,.maintenance-field select,.maintenance-field textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #d6dbe1;border-radius:8px;font:inherit}
+.maintenance-form-actions{display:flex;gap:10px;margin-top:20px}
+.maintenance-form-btn{border:0;border-radius:8px;padding:11px 16px;text-decoration:none;cursor:pointer;background:#eef0f3;color:#273142}
+.maintenance-form-primary{background:#f5a623;color:#191919;font-weight:700}
+@media(max-width:600px){.maintenance-form-page{padding:14px}.maintenance-form{grid-template-columns:1fr}.maintenance-field.full{grid-column:auto}}
+</style>
+
+<div class="maintenance-form-page">
+    <div class="maintenance-form-card">
+
+        <h1>{{ form_title }}</h1>
+
+        <p style="color:#77808c">
+            Isi informasi jadwal perawatan equipment.
+        </p>
+
+        <form method="post" class="maintenance-form">
+
+            <div class="maintenance-field full">
+                <label>Equipment *</label>
+
+                <select name="equipment_id" required>
+                    <option value="">Pilih equipment</option>
+
+                    {% for unit in equipment_options %}
+                    <option value="{{ unit.id }}"
+                        {% if (schedule.equipment_id|string) == (unit.id|string) %}
+                        selected
+                        {% endif %}>
+                        {{ unit.unit_code }} — {{ unit.unit_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="maintenance-field">
+                <label>Jenis Maintenance *</label>
+                <input name="maintenance_type"
+                       required
+                       value="{{ schedule.maintenance_type or '' }}"
+                       placeholder="Contoh: Preventive Maintenance">
+            </div>
+
+            <div class="maintenance-field">
+                <label>Tanggal Terjadwal *</label>
+                <input type="date"
+                       name="scheduled_date"
+                       required
+                       value="{{ schedule.scheduled_date or '' }}">
+            </div>
+
+            <div class="maintenance-field">
+                <label>Status</label>
+
+                <select name="status">
+                    {% for item in statuses if item != 'Completed' %}
+                    <option value="{{ item }}"
+                        {% if (schedule.status or 'Scheduled') == item %}
+                        selected
+                        {% endif %}>
+                        {{ item }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="maintenance-field full">
+                <label>Deskripsi / Catatan</label>
+                <textarea name="description"
+                          rows="4"
+                          placeholder="Detail pekerjaan atau catatan tambahan">{{ schedule.description or '' }}</textarea>
+            </div>
+
+            <div class="maintenance-field full">
+                <div class="maintenance-form-actions">
+                    <button class="maintenance-form-btn maintenance-form-primary"
+                            type="submit">
+                        {{ submit_label }}
+                    </button>
+
+                    <a class="maintenance-form-btn"
+                       href="{{ url_for('maintenance') }}">
+                        Batal
+                    </a>
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+{% endblock %}

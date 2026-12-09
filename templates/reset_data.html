@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Reset Data | UT Equipment Monitor{% endblock %}
+
+{% block content %}
+<section class="reset-page">
+    <div class="reset-heading">
+        <div>
+            <span class="reset-eyebrow">ADMINISTRASI SISTEM</span>
+            <h1>Reset Data Operasional</h1>
+            <p>Kosongkan data yang sudah ditambahkan tanpa menghapus katalog produk KlikUT.</p>
+        </div>
+    </div>
+
+    <div class="reset-warning">
+        <strong>Perhatian: tindakan ini menghapus data secara permanen dari database aktif.</strong>
+        <p>Sebelum menghapus, aplikasi otomatis membuat salinan backup database dengan nama bertanggal.</p>
+    </div>
+
+    <div class="reset-grid">
+        <article class="reset-panel">
+            <h2>Data yang akan dihapus</h2>
+            <p class="reset-muted">Hanya tabel yang ditemukan pada database aktif yang akan diproses.</p>
+            {% if table_counts %}
+            <div class="reset-table-list">
+                {% for table_name, count in table_counts.items() %}
+                <div class="reset-table-row">
+                    <span>{{ table_name.replace('_', ' ')|title }}</span>
+                    <strong>{{ count }} data</strong>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="reset-empty">Belum ada tabel data operasional yang ditemukan.</p>
+            {% endif %}
+        </article>
+
+        <article class="reset-panel reset-preserve">
+            <h2>Data yang tetap dipertahankan</h2>
+            <div class="reset-table-list">
+                {% for table_name, count in preserved_counts.items() %}
+                <div class="reset-table-row">
+                    <span>{{ table_name.replace('_', ' ')|title }}</span>
+                    <strong>{{ count }} data</strong>
+                </div>
+                {% endfor %}
+            </div>
+            <p class="reset-preserve-note">
+                Produk katalog KlikUT, riwayat sinkronisasi katalog, dan akun pengguna tidak dihapus.
+            </p>
+        </article>
+    </div>
+
+    <article class="reset-panel reset-confirm-panel">
+        <h2>Konfirmasi penghapusan</h2>
+        <p>Untuk melanjutkan, centang persetujuan dan ketik persis kalimat konfirmasi berikut:</p>
+        <code>{{ confirmation_text }}</code>
+
+        <form method="POST" action="{{ url_for('reset_data') }}" class="reset-form">
+            <label class="reset-check">
+                <input type="checkbox" name="acknowledged" value="yes" required>
+                <span>Saya memahami bahwa data operasional yang dipilih akan dihapus dari database.</span>
+            </label>
+
+            <label for="reset-confirmation">Ketik kalimat konfirmasi</label>
+            <input
+                id="reset-confirmation"
+                type="text"
+                name="confirmation"
+                placeholder="Ketik: {{ confirmation_text }}"
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" class="reset-danger-button">
+                Hapus Seluruh Data Operasional
+            </button>
+        </form>
+    </article>
+</section>
+{% endblock %}

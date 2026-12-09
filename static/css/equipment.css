@@ -1,0 +1,354 @@
+
+/* =========================================
+   UT EQUIPMENT MONITOR - EQUIPMENT PAGE
+========================================= */
+
+.equipment-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.page-heading h1 {
+    margin: 0 0 6px;
+    font-size: 25px;
+    color: #202b3c;
+}
+
+.page-heading p {
+    margin: 0;
+    color: #778195;
+    font-size: 14px;
+}
+
+.equipment-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 17px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.equipment-btn-primary {
+    background: #e5a900;
+    color: #202020;
+}
+
+.equipment-btn-primary:hover {
+    background: #cc9700;
+}
+
+.equipment-btn-secondary {
+    background: #eef1f5;
+    color: #39465a;
+}
+
+.equipment-btn-danger {
+    background: #fff0f0;
+    color: #d43d3d;
+}
+
+/* Summary cards */
+
+.equipment-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.equipment-stat {
+    background: #fff;
+    border: 1px solid #edf0f4;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(20, 35, 60, 0.03);
+}
+
+.equipment-stat-label {
+    color: #788397;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.equipment-stat-value {
+    color: #202b3c;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.equipment-stat-note {
+    color: #929bad;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* Table section */
+
+.equipment-panel {
+    background: #fff;
+    border: 1px solid #edf0f4;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(20, 35, 60, 0.03);
+}
+
+.equipment-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.equipment-panel-header h2 {
+    margin: 0;
+    font-size: 17px;
+    color: #202b3c;
+}
+
+.equipment-filter {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.equipment-input,
+.equipment-select {
+    border: 1px solid #dfe4ec;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #fff;
+    color: #354156;
+    font-size: 13px;
+    min-width: 150px;
+    outline: none;
+}
+
+.equipment-input:focus,
+.equipment-select:focus {
+    border-color: #e5a900;
+}
+
+.equipment-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.equipment-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.equipment-table th {
+    text-align: left;
+    padding: 13px 12px;
+    color: #7b8699;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    border-bottom: 1px solid #edf0f4;
+    background: #fafbfc;
+}
+
+.equipment-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #f0f2f5;
+    color: #3c485c;
+    font-size: 13px;
+}
+
+.equipment-table tbody tr:hover {
+    background: #fcfcfd;
+}
+
+.equipment-unit-code {
+    color: #202b3c;
+    font-weight: 700;
+}
+
+.equipment-unit-name {
+    color: #788397;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.equipment-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-operational {
+    background: #e8f7ef;
+    color: #23834e;
+}
+
+.status-maintenance {
+    background: #fff4dc;
+    color: #b57b13;
+}
+
+.status-inactive {
+    background: #fceaea;
+    color: #c43e3e;
+}
+
+.equipment-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.equipment-action-link {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    color: #3469b5;
+    text-decoration: none;
+}
+
+.equipment-action-link.delete {
+    color: #d43d3d;
+}
+
+.equipment-empty {
+    text-align: center;
+    padding: 45px 15px !important;
+    color: #8993a4 !important;
+}
+
+.equipment-alert {
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.equipment-alert.success {
+    background: #e8f7ef;
+    color: #23834e;
+}
+
+.equipment-alert.error {
+    background: #fceaea;
+    color: #c43e3e;
+}
+
+/* Form */
+
+.equipment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.equipment-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.equipment-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.equipment-form-group.full {
+    grid-column: 1 / -1;
+}
+
+.equipment-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #465267;
+}
+
+.equipment-form-group input,
+.equipment-form-group select,
+.equipment-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #dfe4ec;
+    border-radius: 8px;
+    padding: 11px 12px;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.equipment-form-group input:focus,
+.equipment-form-group select:focus,
+.equipment-form-group textarea:focus {
+    border-color: #e5a900;
+}
+
+.equipment-form-group textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.equipment-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 5px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .equipment-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .equipment-summary {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .equipment-stat {
+        padding: 14px;
+    }
+
+    .equipment-stat-value {
+        font-size: 23px;
+    }
+
+    .equipment-panel {
+        padding: 15px;
+    }
+
+    .equipment-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .equipment-form-group.full {
+        grid-column: auto;
+    }
+
+    .page-heading h1 {
+        font-size: 21px;
+    }
+}

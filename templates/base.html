@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Bara Industries{% endblock %}</title>
+
+    <!-- CSS UTAMA -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/catalog.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/notifications.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/service_reminder.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/spare_parts.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/orders.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/promotions.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reset_data.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ticket.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/monthly_komtrax.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+
+    <style>
+        /* =====================================
+           BARA INDUSTRIES PROFESSIONAL BRAND
+        ====================================== */
+
+        .topbar .topbar-title {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            color: #202b36;
+            font-family: Arial, sans-serif;
+            margin-left: -40px !important;
+        }
+
+        .topbar-title .brand-mark {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5c400;
+            color: #202b36;
+            border-radius: 10px;
+            font-size: 25px;
+            font-weight: 900;
+            box-shadow: 0 3px 8px rgba(0,0,0,.08);
+        }
+
+        /* BRAND TEXT */
+        .topbar-title .brand-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            line-height: 1;
+        }
+
+        .topbar-title .brand-text strong {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            line-height: 1.05;
+            color: #202b36;
+            margin: 0;
+        }
+
+        .topbar-title .brand-text strong span {
+            font-weight: 500;
+        }
+
+        .topbar-title .brand-text small {
+            display: block;
+            margin-top: 3px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.35px;
+            line-height: 1;
+            color: #9299a1;
+        }
+
+        /* FOTO PROFIL */
+        .topbar .topbar-right .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .topbar .topbar-right .profile img.auth-avatar {
+            width: 40px !important;
+            height: 40px !important;
+            min-width: 40px !important;
+            min-height: 40px !important;
+            max-width: 40px !important;
+            max-height: 40px !important;
+            flex: 0 0 40px !important;
+            display: block !important;
+            object-fit: cover !important;
+            object-position: center !important;
+            border-radius: 50% !important;
+            overflow: hidden;
+        }
+
+        .topbar .topbar-right .profile > span,
+        .topbar .topbar-right .profile > small {
+            line-height: 1.3;
+        }
+
+        /* PROFILE DROPDOWN */
+        .profile-area {
+            position: relative;
+        }
+
+        .profile-trigger {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            padding: 5px 8px;
+            border-radius: 10px;
+            color: inherit;
+            font: inherit;
+        }
+
+        .profile-trigger:hover {
+            background: #f5f6f7;
+        }
+
+        .profile-trigger .profile-arrow {
+            font-size: 12px;
+            color: #777;
+            transition: transform .2s ease;
+        }
+
+        .profile-trigger[aria-expanded="true"] .profile-arrow {
+            transform: rotate(180deg);
+        }
+
+        .profile-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            width: 320px;
+            max-width: calc(100vw - 30px);
+            background: #fff;
+            border: 1px solid #e8ebef;
+            border-radius: 14px;
+            box-shadow: 0 12px 35px rgba(0,0,0,.13);
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .profile-dropdown.show {
+            display: block;
+            animation: profileDropIn .16s ease;
+        }
+
+        @keyframes profileDropIn {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-dropdown-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 19px;
+            border-bottom: 1px solid #edf0f2;
+        }
+
+        .profile-dropdown-header img,
+        .profile-dropdown-avatar {
+            width: 46px;
+            height: 46px;
+            min-width: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .profile-dropdown-avatar {
+            display: grid;
+            place-items: center;
+            background: #fff2bd;
+            color: #806400;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .profile-dropdown-header strong {
+            display: block;
+            font-size: 14px;
+            color: #222;
+            word-break: break-word;
+        }
+
+        .profile-dropdown-header small {
+            display: block;
+            margin-top: 5px;
+            color: #7b8490;
+            font-size: 12px;
+            word-break: break-word;
+        }
+
+        .profile-dropdown-menu {
+            padding: 7px 12px;
+        }
+
+        .profile-dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-height: 52px;
+            padding: 10px 12px;
+            border-radius: 9px;
+            color: #303943;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background .15s ease;
+        }
+
+        .profile-dropdown-menu a:hover {
+            background: #f5f6f8;
+        }
+
+        .profile-dropdown-menu .profile-menu-icon {
+            width: 25px;
+            text-align: center;
+            font-size: 19px;
+        }
+
+        .profile-dropdown-menu .profile-admin-icon {
+            color: #9b7900;
+        }
+
+        .profile-dropdown-menu .profile-logout-icon {
+            color: #d34c43;
+        }
+
+        .profile-dropdown-menu .profile-logout {
+            border-top: 1px solid #edf0f2;
+            border-radius: 0;
+            margin-top: 5px;
+            padding-top: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .profile-dropdown {
+                right: -5px;
+            }
+
+            .profile-trigger .profile-name,
+            .profile-trigger .profile-role {
+                display: none;
+            }
+
+            .topbar-title .brand-mark {
+                width: 36px;
+                height: 36px;
+                min-width: 36px;
+                font-size: 21px;
+            }
+
+            .topbar-title .brand-text strong {
+                font-size: 15px;
+            }
+
+            .topbar-title .brand-text small {
+                font-size: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <img
+                src="{{ url_for('static', filename='img/ut-equipment-monitor-logo.webp') }}"
+                alt="Bara Industries"
+            >
+        </div>
+
+        <nav class="nav-menu">
+
+            <a
+                class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}"
+                href="{{ url_for('dashboard') }}"
+            >
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a
+                class="nav-item {% if request.endpoint in ['equipment', 'equipment_create', 'equipment_edit', 'equipment_detail', 'equipment_delete'] %}active{% endif %}"
+                href="{{ url_for('equipment') }}"
+            >
+                <span>⚒</span>
+                Equipment Monitoring
+            </a>
+
+            <a
+                class="nav-item {% if request.endpoint in ['catalog', 'product_detail'] %}active{% endif %}"
+                href="{{ url_for('catalog') }}"
+            >
+                <span>▣</span>
+                KlikUT / Spare Parts
+            </a>
+
+            <a
+                class="nav-item {% if request.endpoint in ['spare_parts', 'spare_part_create', 'spare_part_edit', 'spare_part_delete'] %}active{% endif %}"
+                href="{{ url_for('spare_parts') }}"
+            >
+                <span>▤</span>
+                Spare Parts Inventory
+            </a>
+
+            <a
+                class="nav-item {% if request.endpoint in ['orders', 'order_create', 'order_edit', 'order_detail', 'order_delete'] %}active{% endif %}"
+                href="{{ url_for('orders') }}"
+            >
+                <span>▤</span>
+                Order Tracking
+            </a>
+
+            <a
+                class="nav-item {% if request.endpoint in ['promotions', 'promotion_create', 'promotion_edit', 'promotion_detail', 'promotion_delete'] %}active{% endif %}"
+                href="{{ url_for('promotions') }}"
+            >
+                <span>◇</span>
+                Promotion Program
+            </a>
+
+            <a
+                class="nav-item {% if request.endpoint == 'service_reminder' %}active{% endif %}"
+                href="{{ url_for('service_reminder') }}"
+            >
+                <span>▦</span>
+                Service Reminder
+            </a>
+
+            <a
+                class="nav-item {% if request.endpoint in ['notifications', 'notification_mark_read', 'notification_mark_all_read'] %}active{% endif %}"
+                href="{{ url_for('notifications') }}"
+            >
+                <span>♧</span>
+                Notifications
+
+                {% if unread_notification_count %}
+                    <span class="nav-unread-dot"></span>
+                {% endif %}
+            </a>
+
+            <a
+                class="nav-item {% if request.endpoint in ['tickets', 'ticket_create', 'ticket_detail', 'ticket_update', 'ticket_add_comment'] %}active{% endif %}"
+                href="{{ url_for('tickets') }}"
+            >
+                <span>◉</span>
+                My Ticket
+            </a>
+
+            <a
+                class="nav-item {% if request.endpoint in ['monthly_komtrax', 'monthly_komtrax_create', 'monthly_komtrax_edit', 'monthly_komtrax_delete'] %}active{% endif %}"
+                href="{{ url_for('monthly_komtrax') }}"
+            >
+                <span>▥</span>
+                Monthly KOMTRAX
+            </a>
+
+            <a
+                class="nav-item {% if request.endpoint in ['maintenance', 'maintenance_create', 'maintenance_edit', 'maintenance_complete', 'maintenance_delete'] %}active{% endif %}"
+                href="{{ url_for('maintenance') }}"
+            >
+                <span>⚙</span>
+                Maintenance Management
+            </a>
+
+            <a
+                class="nav-item {% if request.endpoint == 'reset_data' %}active{% endif %}"
+                href="{{ url_for('reset_data') }}"
+            >
+                <span>⟲</span>
+                Reset Data
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Buka menu"
+            >
+            </button>
+
+            <!-- BARA INDUSTRIES BRAND -->
+            <div class="topbar-title">
+                <div class="brand-text">
+                    <strong>BARA <span>INDUSTRIES</span></strong>
+                    <small>EQUIPMENT MANAGEMENT SYSTEM</small>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <!-- NOTIFICATION AREA -->
+                <div class="notification-area">
+
+                    <button
+                        class="notification-bell"
+                        id="notificationBell"
+                        type="button"
+                        aria-label="Buka notifikasi"
+                        aria-expanded="false"
+                    >
+                        <span class="bell-symbol">♧</span>
+
+                        {% if unread_notification_count %}
+                            <span class="bell-count">
+                                {{ unread_notification_count if unread_notification_count < 100 else '99+' }}
+                            </span>
+                        {% endif %}
+                    </button>
+
+                    <!-- NOTIFICATION DROPDOWN -->
+                    <div
+                        class="notification-dropdown"
+                        id="notificationDropdown"
+                    >
+
+                        <div class="dropdown-head">
+                            <div>
+                                <strong>Notifikasi</strong>
+                                <small>
+                                    {{ unread_notification_count }} belum dibaca
+                                </small>
+                            </div>
+
+                            <a href="{{ url_for('notifications') }}">
+                                Lihat semua
+                            </a>
+                        </div>
+
+                        <div class="dropdown-list">
+
+                            {% if recent_notifications %}
+
+                                {% for item in recent_notifications %}
+
+                                    <a
+                                        class="dropdown-notification {% if not item['is_read'] %}unread{% endif %}"
+                                        href="{{ item['target_url'] or url_for('notifications') }}"
+                                    >
+
+                                        <span class="dropdown-icon {{ item['severity'] }}">
+                                            {% if item['category'] == 'inventory' %}
+                                                ▣
+                                            {% else %}
+                                                ⚙
+                                            {% endif %}
+                                        </span>
+
+                                        <span class="dropdown-copy">
+                                            <strong>{{ item['title'] }}</strong>
+                                            <small>{{ item['message'] }}</small>
+                                            <time>{{ item['created_at'] }}</time>
+                                        </span>
+
+                                        {% if not item['is_read'] %}
+                                            <i class="unread-indicator"></i>
+                                        {% endif %}
+
+                                    </a>
+
+                                {% endfor %}
+
+                            {% else %}
+
+                                <div class="dropdown-empty">
+                                    <span>♧</span>
+                                    <strong>Belum ada notifikasi</strong>
+                                    <small>
+                                        Notifikasi penting akan muncul di sini.
+                                    </small>
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                        <a
+                            class="dropdown-footer"
+                            href="{{ url_for('notifications') }}"
+                        >
+                            Buka Pusat Notifikasi
+                            <span>→</span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <span class="divider"></span>
+
+                <!-- PROFILE DROPDOWN -->
+                <div class="profile-area">
+
+                    <button
+                        type="button"
+                        class="profile-trigger"
+                        id="profileTrigger"
+                        aria-expanded="false"
+                        aria-label="Buka menu profil"
+                    >
+
+                        {% if current_user and current_user["profile_picture"] %}
+                            <img
+                                class="auth-avatar"
+                                src="{{ current_user['profile_picture'] }}"
+                                alt="Foto profil"
+                            >
+                        {% else %}
+                            <span class="avatar">
+                                {{ (current_user["full_name"][0] if current_user else "U")|upper }}
+                            </span>
+                        {% endif %}
+
+                        <span class="profile-name">
+                            {{ current_user["full_name"] if current_user else "Pengguna" }}
+                        </span>
+
+                        <small class="profile-role">
+                            {{ current_user["role"] if current_user else "" }}
+                        </small>
+
+                        <span class="profile-arrow">▼</span>
+
+                    </button>
+
+                    <!-- PROFILE MENU -->
+                    <div
+                        class="profile-dropdown"
+                        id="profileDropdown"
+                    >
+
+                        <div class="profile-dropdown-header">
+
+                            {% if current_user and current_user["profile_picture"] %}
+                                <img
+                                    src="{{ current_user['profile_picture'] }}"
+                                    alt="Foto profil"
+                                >
+                            {% else %}
+                                <span class="profile-dropdown-avatar">
+                                    {{ (current_user["full_name"][0] if current_user else "U")|upper }}
+                                </span>
+                            {% endif %}
+
+                            <div>
+                                <strong>
+                                    {{ current_user["full_name"] if current_user else "Pengguna" }}
+                                </strong>
+
+                                <small>
+                                    {{ current_user["email"] if current_user and current_user["email"] else "" }}
+                                </small>
+                            </div>
+
+                        </div>
+
+                        <div class="profile-dropdown-menu">
+
+                            {% if current_user and current_user["role"] == "Admin" %}
+
+                                <a href="{{ url_for('admin_users') }}">
+                                    <span class="profile-menu-icon profile-admin-icon">♙</span>
+                                    <span>Persetujuan Akun</span>
+                                </a>
+
+                            {% endif %}
+
+                            <a
+                                href="{{ url_for('logout') }}"
+                                class="profile-logout"
+                            >
+                                <span class="profile-menu-icon profile-logout-icon">⇥</span>
+                                <span>Keluar</span>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="content">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    <div class="flash-stack">
+
+                        {% for category, message in messages %}
+
+                            <div class="flash-message {{ category }}">
+                                {{ message }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // SIDEBAR TOGGLE
+        document.getElementById('menuToggle')?.addEventListener('click', () => {
+            document.getElementById('sidebar')?.classList.toggle('open');
+        });
+
+
+        // NOTIFICATION ELEMENTS
+        const bell = document.getElementById('notificationBell');
+        const notificationDropdown = document.getElementById('notificationDropdown');
+
+
+        // OPEN / CLOSE NOTIFICATION DROPDOWN
+        bell?.addEventListener('click', (event) => {
+
+            event.stopPropagation();
+
+            const isOpen = notificationDropdown.classList.toggle('show');
+
+            bell.setAttribute(
+                'aria-expanded',
+                isOpen ? 'true' : 'false'
+            );
+
+        });
+
+
+        // PROFILE ELEMENTS
+        const profileTrigger = document.getElementById('profileTrigger');
+        const profileDropdown = document.getElementById('profileDropdown');
+
+
+        // OPEN / CLOSE PROFILE DROPDOWN
+        profileTrigger?.addEventListener('click', (event) => {
+
+            event.stopPropagation();
+
+            const isOpen = profileDropdown.classList.toggle('show');
+
+            profileTrigger.setAttribute(
+                'aria-expanded',
+                isOpen ? 'true' : 'false'
+            );
+
+        });
+
+
+        // CLOSE DROPDOWNS WHEN CLICKING OUTSIDE
+        document.addEventListener('click', (event) => {
+
+            if (
+                notificationDropdown &&
+                bell &&
+                !notificationDropdown.contains(event.target) &&
+                !bell.contains(event.target)
+            ) {
+                notificationDropdown.classList.remove('show');
+                bell.setAttribute('aria-expanded', 'false');
+            }
+
+            if (
+                profileDropdown &&
+                profileTrigger &&
+                !profileDropdown.contains(event.target) &&
+                !profileTrigger.contains(event.target)
+            ) {
+                profileDropdown.classList.remove('show');
+                profileTrigger.setAttribute('aria-expanded', 'false');
+            }
+
+        });
+
+
+        // CLOSE DROPDOWNS WITH ESCAPE
+        document.addEventListener('keydown', (event) => {
+
+            if (event.key === 'Escape') {
+
+                notificationDropdown?.classList.remove('show');
+                bell?.setAttribute('aria-expanded', 'false');
+
+                profileDropdown?.classList.remove('show');
+                profileTrigger?.setAttribute('aria-expanded', 'false');
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

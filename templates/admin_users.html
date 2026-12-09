@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Persetujuan Akun | BARA INDUSTRIES{% endblock %}
+{% block content %}
+<section class="auth-admin-page">
+    <div class="auth-admin-heading">
+        <div>
+            <span class="auth-eyebrow">USER ACCESS CONTROL</span>
+            <h1>Persetujuan Akun</h1>
+            <p>Periksa pendaftaran Google dan tentukan pengguna yang boleh mengakses BARA INDUSTRIES.</p>
+        </div>
+    </div>
+
+    <div class="auth-admin-panel">
+        <h2>Menunggu Persetujuan ({{ pending_users|length }})</h2>
+        {% for u in pending_users %}
+        <div class="auth-user-row">
+            <div class="auth-user-info">
+                {% if u.profile_picture %}<img src="{{ u.profile_picture }}" alt="">
+                {% else %}<span>{{ u.full_name[0]|upper }}</span>{% endif %}
+                <div><strong>{{ u.full_name }}</strong><small>{{ u.email }} · Daftar {{ u.created_at[:16].replace('T',' ') }}</small></div>
+            </div>
+            <div class="auth-user-actions">
+                <form method="post" action="{{ url_for('admin_user_decision', user_id=u.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="action" value="approve">
+                    <button type="submit" class="auth-approve">Setujui</button>
+                </form>
+                <form method="post" action="{{ url_for('admin_user_decision', user_id=u.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="action" value="reject">
+                    <button type="submit" class="auth-reject">Tolak</button>
+                </form>
+            </div>
+        </div>
+        {% else %}<p class="auth-empty">Tidak ada pendaftaran yang menunggu.</p>{% endfor %}
+    </div>
+
+    <div class="auth-admin-panel">
+        <h2>Akun Disetujui ({{ approved_users|length }})</h2>
+        {% for u in approved_users %}
+        <div class="auth-user-row">
+            <div class="auth-user-info">
+                {% if u.profile_picture %}<img src="{{ u.profile_picture }}" alt="">
+                {% else %}<span>{{ u.full_name[0]|upper }}</span>{% endif %}
+                <div><strong>{{ u.full_name }}</strong><small>{{ u.email }} · {{ u.role }}</small></div>
+            </div>
+            <div class="auth-user-actions">
+                <form method="post" action="{{ url_for('admin_user_role', user_id=u.id) }}" class="auth-role-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <select name="role" aria-label="Role pengguna">
+                        <option value="Viewer" {% if u.role == 'Viewer' %}selected{% endif %}>Viewer</option>
+                        <option value="Admin" {% if u.role == 'Admin' %}selected{% endif %}>Admin</option>
+                    </select>
+                    <button type="submit">Simpan Role</button>
+                </form>
+                {% if u.role == 'Viewer' %}
+                <form method="post" action="{{ url_for('admin_user_delete', user_id=u.id) }}"
+                      onsubmit="return confirm('Yakin ingin menghapus akun {{ u.full_name|e }}? Akun ini tidak dapat mengakses BARA INDUSTRIES lagi.');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <button type="submit" class="auth-delete">Hapus Akun</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}<p class="auth-empty">Belum ada akun yang disetujui.</p>{% endfor %}
+    </div>
+
+    <div class="auth-admin-panel">
+        <h2>Pendaftaran Ditolak ({{ rejected_users|length }})</h2>
+        {% for u in rejected_users %}
+        <div class="auth-user-row">
+            <div class="auth-user-info">
+                <span>{{ u.full_name[0]|upper }}</span>
+                <div><strong>{{ u.full_name }}</strong><small>{{ u.email }}</small></div>
+            </div>
+            <form method="post" action="{{ url_for('admin_user_decision', user_id=u.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="action" value="approve">
+                <button type="submit" class="auth-approve">Setujui</button>
+            </form>
+        </div>
+        {% else %}<p class="auth-empty">Tidak ada pendaftaran yang ditolak.</p>{% endfor %}
+    </div>
+</section>
+
+<style>
+.auth-user-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.auth-delete { border:0; border-radius:8px; padding:9px 13px; font-size:11px; font-weight:700; cursor:pointer; background:#fff0ef; color:#b42318; transition:background .2s; }
+.auth-delete:hover { background:#fbd9d6; }
+@media (max-width:600px) { .auth-user-actions { width:100%; } .auth-role-form { display:flex; flex-wrap:wrap; gap:8px; } }
+</style>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Buat Tiket | UT Equipment Monitor{% endblock %}
+{% block content %}
+<section class="ticket-page"><div class="ticket-heading"><div><span class="ticket-eyebrow">SERVICE DESK</span><h1>Buat Tiket Baru</h1><p>Sampaikan kendala internal atau masalah pada unit alat berat.</p></div><a class="ticket-secondary-btn" href="{{ url_for('tickets') }}">← Kembali</a></div>
+<form class="ticket-form" method="post"><div class="ticket-form-grid">
+<label>Jenis Tiket <em>*</em><select name="ticket_type" id="ticketType">{% for v in ticket_types %}<option value="{{ v }}" {% if item.get('ticket_type',ticket_types[0])==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<label>Kategori <em>*</em><select name="category">{% for v in categories %}<option value="{{ v }}" {% if item.get('category','Other')==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<label class="ticket-form-wide">Judul Laporan <em>*</em><input name="title" maxlength="160" required value="{{ item.get('title','') }}" placeholder="Contoh: Komputer tidak dapat terhubung ke jaringan"></label>
+<label>Prioritas<select name="priority">{% for v in priorities %}<option value="{{ v }}" {% if item.get('priority','Medium')==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+<label>Unit Alat Berat <small>(khusus Equipment Support)</small><select name="equipment_id" id="equipmentField"><option value="">Tidak memilih unit</option>{% for u in equipment_options %}<option value="{{ u.id }}" {% if item.get('equipment_id','')|string==u.id|string %}selected{% endif %}>{{ u.unit_code }} — {{ u.unit_name }}</option>{% endfor %}</select></label>
+<label>Nama Pelapor <em>*</em><input name="reporter_name" required value="{{ item.get('reporter_name','') }}"></label>
+<label>Kontak / Email<input name="reporter_contact" value="{{ item.get('reporter_contact','') }}" placeholder="Opsional"></label>
+<label class="ticket-form-wide">Deskripsi Masalah <em>*</em><textarea name="description" rows="6" required>{{ item.get('description','') }}</textarea></label>
+</div><div class="ticket-form-actions"><a class="ticket-secondary-btn" href="{{ url_for('tickets') }}">Batal</a><button class="ticket-primary-btn" type="submit">Kirim Tiket</button></div></form></section>
+<script>(()=>{const t=document.getElementById('ticketType'),e=document.getElementById('equipmentField');function sync(){const internal=t.value==='Internal / IT Support';e.disabled=internal;if(internal)e.value='';}t.addEventListener('change',sync);sync();})();</script>
+{% endblock %}

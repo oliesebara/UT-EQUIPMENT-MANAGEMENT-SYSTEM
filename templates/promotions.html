@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Promotion Program - UT Equipment Monitor{% endblock %}
+{% block content %}
+<div class="promo-page">
+  <div class="promo-heading">
+    <div>
+      <p class="promo-eyebrow">COMMERCIAL PROGRAM</p>
+      <h1>Promotion Program</h1>
+      <p>Kelola program promosi dan benefit untuk produk suku cadang.</p>
+      <small>Data program yang ditampilkan berasal dari database aplikasi.</small>
+    </div>
+    <a class="promo-btn primary" href="{{ url_for('promotion_create') }}">+ Tambah Program</a>
+  </div>
+
+  <div class="promo-stats">
+    <div><span>Total Program</span><strong>{{ summary.total }}</strong></div>
+    <div><span>Aktif</span><strong>{{ summary.active }}</strong></div>
+    <div><span>Terjadwal</span><strong>{{ summary.scheduled }}</strong></div>
+    <div><span>Selesai</span><strong>{{ summary.finished }}</strong></div>
+  </div>
+
+  <form class="promo-filter" method="get">
+    <input type="search" name="q" value="{{ q }}" placeholder="Cari nama, kode program, atau part number...">
+    <select name="status">
+      <option value="">Semua Status</option>
+      {% for s in ['Draft', 'Terjadwal', 'Aktif', 'Selesai'] %}
+      <option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+    <button class="promo-btn primary" type="submit">Terapkan</button>
+    <a class="promo-btn" href="{{ url_for('promotions') }}">Reset</a>
+  </form>
+
+  <div class="promo-table-wrap">
+    <table class="promo-table">
+      <thead><tr>
+        <th>Program</th><th>Benefit</th><th>Periode</th><th>Status</th><th>Aksi</th>
+      </tr></thead>
+      <tbody>
+      {% for item in items %}
+        <tr>
+          <td><strong>{{ item.title }}</strong><br><small>{{ item.program_code }}{% if item.target_part_number %} · Part {{ item.target_part_number }}{% endif %}</small></td>
+          <td>{{ item.discount_label or '-' }}</td>
+          <td>{{ item.start_date }}<br><small>s.d. {{ item.end_date }}</small></td>
+          <td><span class="promo-status {{ item.display_status|lower }}">{{ item.display_status }}</span></td>
+          <td class="promo-actions">
+            <a href="{{ url_for('promotion_detail', program_id=item.id) }}">Detail</a>
+            <a href="{{ url_for('promotion_edit', program_id=item.id) }}">Edit</a>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td class="promo-empty" colspan="5">Belum ada Promotion Program. Klik “Tambah Program” untuk membuat program pertama.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

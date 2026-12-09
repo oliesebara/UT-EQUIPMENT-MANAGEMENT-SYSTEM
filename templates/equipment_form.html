@@ -1,0 +1,165 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ form_title }} | UT Equipment Monitor{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/equipment.css') }}">
+
+<div class="equipment-page">
+
+    <div class="page-heading">
+        <div>
+            <h1>{{ form_title }}</h1>
+            <p>Masukkan informasi unit equipment.</p>
+        </div>
+
+        <a href="{{ url_for('equipment') }}"
+           class="equipment-btn equipment-btn-secondary">
+            Kembali
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="equipment-alert {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="equipment-panel">
+
+        <form method="POST" class="equipment-form">
+
+            <div class="equipment-form-grid">
+
+                <div class="equipment-form-group">
+                    <label for="unit_code">Kode Unit *</label>
+                    <input
+                        type="text"
+                        id="unit_code"
+                        name="unit_code"
+                        value="{{ unit.get('unit_code', '') }}"
+                        placeholder="Contoh: UT-EX-001"
+                        required
+                    >
+                </div>
+
+                <div class="equipment-form-group">
+                    <label for="unit_name">Nama Unit *</label>
+                    <input
+                        type="text"
+                        id="unit_name"
+                        name="unit_name"
+                        value="{{ unit.get('unit_name', '') }}"
+                        placeholder="Contoh: Excavator"
+                        required
+                    >
+                </div>
+
+                <div class="equipment-form-group">
+                    <label for="brand">Brand</label>
+                    <input
+                        type="text"
+                        id="brand"
+                        name="brand"
+                        value="{{ unit.get('brand', '') }}"
+                        placeholder="Contoh: Komatsu"
+                    >
+                </div>
+
+                <div class="equipment-form-group">
+                    <label for="model">Model</label>
+                    <input
+                        type="text"
+                        id="model"
+                        name="model"
+                        value="{{ unit.get('model', '') }}"
+                        placeholder="Contoh: PC200-10"
+                    >
+                </div>
+
+                <div class="equipment-form-group">
+                    <label for="serial_number">Serial Number</label>
+                    <input
+                        type="text"
+                        id="serial_number"
+                        name="serial_number"
+                        value="{{ unit.get('serial_number', '') }}"
+                        placeholder="Masukkan serial number"
+                    >
+                </div>
+
+                <div class="equipment-form-group">
+                    <label for="location">Lokasi Unit</label>
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        value="{{ unit.get('location', '') }}"
+                        placeholder="Contoh: Site Jakarta"
+                    >
+                </div>
+
+                <div class="equipment-form-group">
+                    <label for="operating_hours">Operating Hours</label>
+                    <input
+                        type="number"
+                        id="operating_hours"
+                        name="operating_hours"
+                        min="0"
+                        step="0.1"
+                        value="{{ unit.get('operating_hours', 0) }}"
+                    >
+                </div>
+
+                <div class="equipment-form-group">
+                    <label for="status">Status Unit *</label>
+                    <select id="status" name="status" required>
+                        <option value="Operational"
+                            {% if unit.get('status', 'Operational') == 'Operational' %}selected{% endif %}>
+                            Operational
+                        </option>
+                        <option value="Maintenance"
+                            {% if unit.get('status') == 'Maintenance' %}selected{% endif %}>
+                            Maintenance
+                        </option>
+                        <option value="Inactive"
+                            {% if unit.get('status') == 'Inactive' %}selected{% endif %}>
+                            Inactive
+                        </option>
+                    </select>
+                </div>
+
+                <div class="equipment-form-group full">
+                    <label for="condition_notes">Catatan Kondisi Unit</label>
+                    <textarea
+                        id="condition_notes"
+                        name="condition_notes"
+                        placeholder="Masukkan catatan kondisi unit..."
+                    >{{ unit.get('condition_notes', '') }}</textarea>
+                </div>
+
+            </div>
+
+            <div class="equipment-form-actions">
+                <a href="{{ url_for('equipment') }}"
+                   class="equipment-btn equipment-btn-secondary">
+                    Batal
+                </a>
+
+                <button type="submit"
+                        class="equipment-btn equipment-btn-primary">
+                    {{ submit_label }}
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+{% endblock %}

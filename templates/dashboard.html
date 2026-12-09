@@ -1,0 +1,435 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Bara Industries{% endblock %}
+
+{% block content %}
+
+<style>
+    @import url("{{ url_for('static', filename='css/dashboard_analytics.css') }}");
+</style>
+
+<!-- DATA DASHBOARD UNTUK JAVASCRIPT -->
+<div id="dashboardData"
+     data-operating="{{ summary.operating }}"
+     data-maintenance="{{ summary.maintenance }}"
+     data-inactive="{{ summary.inactive }}"
+     hidden>
+</div>
+
+<!-- WELCOME -->
+<div class="welcome-row">
+    <div>
+        <p class="eyebrow">OVERVIEW</p>
+
+        <h1>
+            Selamat Datang, {{ current_user["full_name"] if current_user else "Pengguna" }}
+            <span class="wave">👋</span>
+        </h1>
+
+        <p class="subtitle">
+            Pantau performa alat berat, transaksi suku cadang,
+            perawatan, dan layanan UT CONNECT dalam satu dashboard.
+        </p>
+    </div>
+
+    <div class="date-chip">
+        ▦ &nbsp; {{ today }}
+    </div>
+</div>
+
+<!-- INFORMASI -->
+<div class="demo-notice">
+    <span>ⓘ</span>
+    Data dashboard terhubung dengan database sistem.
+    Data unit akan ditampilkan setelah dimasukkan.
+</div>
+
+<!-- RINGKASAN UNIT -->
+<section class="stat-grid">
+
+    <article class="stat-card yellow">
+        <div class="stat-icon">⚒</div>
+        <div>
+            <p>Total Unit</p>
+            <h2>{{ summary.total_units }}</h2>
+            <small>Unit terdata di sistem</small>
+        </div>
+    </article>
+
+    <article class="stat-card green">
+        <div class="stat-icon">▶</div>
+        <div>
+            <p>Unit Beroperasi</p>
+            <h2>{{ summary.operating }}</h2>
+            <small>
+                {{ "%.1f"|format(summary.operating / summary.total_units * 100 if summary.total_units > 0 else 0) }}%
+                dari total unit
+            </small>
+        </div>
+    </article>
+
+    <article class="stat-card blue">
+        <div class="stat-icon">⚒</div>
+        <div>
+            <p>Dalam Perawatan</p>
+            <h2>{{ summary.maintenance }}</h2>
+            <small>
+                {{ "%.1f"|format(summary.maintenance / summary.total_units * 100 if summary.total_units > 0 else 0) }}%
+                dari total unit
+            </small>
+        </div>
+    </article>
+
+    <article class="stat-card red">
+        <div class="stat-icon">×</div>
+        <div>
+            <p>Tidak Aktif</p>
+            <h2>{{ summary.inactive }}</h2>
+            <small>
+                {{ "%.1f"|format(summary.inactive / summary.total_units * 100 if summary.total_units > 0 else 0) }}%
+                dari total unit
+            </small>
+        </div>
+    </article>
+
+</section>
+
+<!-- RINGKASAN MODUL -->
+<section class="analytics-section">
+
+    <div class="analytics-section-heading">
+        <div>
+            <span class="eyebrow">OPERATIONAL OVERVIEW</span>
+            <h2>Ringkasan Modul</h2>
+        </div>
+
+        <span class="analytics-period">Data dari database</span>
+    </div>
+
+    <div class="analytics-cards">
+
+        <a class="analytics-card" href="{{ url_for('spare_parts') }}">
+            <span class="analytics-card-icon inventory">▣</span>
+            <span class="analytics-card-label">Spare Parts Inventory</span>
+            <strong>{{ analytics.spare.total }}</strong>
+            <small>
+                {{ analytics.spare.low }} menipis ·
+                {{ analytics.spare.out }} habis
+            </small>
+        </a>
+
+        <a class="analytics-card" href="{{ url_for('tickets') }}">
+            <span class="analytics-card-icon ticket">◉</span>
+            <span class="analytics-card-label">My Ticket</span>
+            <strong>{{ analytics.tickets.total }}</strong>
+            <small>
+                {{ analytics.tickets.open }} open ·
+                {{ analytics.tickets.progress }} diproses
+            </small>
+        </a>
+
+        <a class="analytics-card" href="{{ url_for('orders') }}">
+            <span class="analytics-card-icon order">▤</span>
+            <span class="analytics-card-label">Order Tracking</span>
+            <strong>{{ analytics.orders.total }}</strong>
+            <small>
+                {{ analytics.orders.pending }} pending ·
+                {{ analytics.orders.processing }} berjalan
+            </small>
+        </a>
+
+        <a class="analytics-card" href="{{ url_for('promotions') }}">
+            <span class="analytics-card-icon promo">◇</span>
+            <span class="analytics-card-label">Promotion Program</span>
+            <strong>{{ analytics.promotions.active }}</strong>
+            <small>
+                Aktif dari {{ analytics.promotions.total }} program
+            </small>
+        </a>
+
+        <a class="analytics-card" href="{{ url_for('service_reminder') }}">
+            <span class="analytics-card-icon reminder">◷</span>
+            <span class="analytics-card-label">Service Reminder</span>
+            <strong>
+                {{ analytics.reminders.overdue + analytics.reminders.today + analytics.reminders.soon }}
+            </strong>
+            <small>
+                {{ analytics.reminders.overdue }} terlambat ·
+                {{ analytics.reminders.today }} hari ini
+            </small>
+        </a>
+
+    </div>
+</section>
+
+<!-- GRAFIK -->
+<section class="chart-grid">
+
+    <article class="panel chart-panel analytics-chart-panel">
+
+        <div class="panel-heading">
+            <div>
+                <span class="heading-icon">▥</span>
+                <h3>Tren Monthly KOMTRAX</h3>
+                <small>Operating Hours dan Idle Hours per bulan</small>
+            </div>
+
+            <a href="{{ url_for('monthly_komtrax') }}">
+                Lihat laporan →
+            </a>
+        </div>
+
+        {% if analytics.monthly.labels %}
+
+            <canvas id="usageChart" hidden></canvas>
+
+            <div class="chart-wrap">
+                <canvas id="monthlyKOMTRAXChart"></canvas>
+            </div>
+
+        {% else %}
+
+            <div class="analytics-chart-empty">
+                <strong>Belum ada data Monthly KOMTRAX</strong>
+
+                <span>
+                    Tambahkan laporan bulanan untuk menampilkan
+                    tren penggunaan unit.
+                </span>
+
+                <a href="{{ url_for('monthly_komtrax_create') }}">
+                    ＋ Tambah Laporan
+                </a>
+            </div>
+
+        {% endif %}
+
+    </article>
+
+    <article class="panel status-panel">
+
+        <div class="panel-heading">
+            <div>
+                <span class="heading-icon">▥</span>
+                <h3>Status Unit</h3>
+            </div>
+        </div>
+
+        <div class="status-content">
+
+            <div class="donut-wrap">
+                <canvas id="statusChart"></canvas>
+
+                <div class="donut-center">
+                    <strong>{{ summary.total_units }}</strong>
+                    <span>Unit</span>
+                </div>
+            </div>
+
+            <div class="legend">
+
+                <div>
+                    <i class="green-dot"></i>
+                    <span>Beroperasi</span>
+                    <b>{{ summary.operating }}</b>
+                </div>
+
+                <div>
+                    <i class="yellow-dot"></i>
+                    <span>Perawatan</span>
+                    <b>{{ summary.maintenance }}</b>
+                </div>
+
+                <div>
+                    <i class="red-dot"></i>
+                    <span>Tidak Aktif</span>
+                    <b>{{ summary.inactive }}</b>
+                </div>
+
+            </div>
+
+        </div>
+    </article>
+
+</section>
+
+<!-- AKTIVITAS DAN MENU CEPAT -->
+<section class="bottom-grid">
+
+    <article class="panel activity-panel">
+
+        <div class="panel-heading">
+            <div>
+                <span class="heading-icon">◷</span>
+                <h3>Aktivitas Terbaru</h3>
+            </div>
+
+            <a href="#">Lihat Semua →</a>
+        </div>
+
+        <div class="activity-list">
+
+            {% for item in activities %}
+
+                <div class="activity-item">
+
+                    <div class="activity-icon">
+                        {{ "⚒" if item.icon == "wrench" else ("▣" if item.icon == "package" else "◉") }}
+                    </div>
+
+                    <div class="activity-copy">
+                        <strong>{{ item.title }}</strong>
+                        <span>{{ item.detail }}</span>
+                    </div>
+
+                    <time>{{ item.time }}</time>
+
+                </div>
+
+            {% else %}
+
+                <p>Belum ada aktivitas yang tercatat.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </article>
+
+    <article class="panel quick-panel">
+
+        <div class="panel-heading">
+            <div>
+                <span class="heading-icon">▦</span>
+                <h3>Menu Cepat</h3>
+            </div>
+        </div>
+
+        <div class="quick-grid">
+
+            <a href="{{ url_for('equipment') }}">
+                <span>⚒</span>
+                Monitoring Unit
+            </a>
+
+            <a href="{{ url_for('catalog') }}">
+                <span>▣</span>
+                Pesan Spare Part
+            </a>
+
+            <a href="{{ url_for('orders') }}">
+                <span>▤</span>
+                Lacak Pesanan
+            </a>
+
+            <a href="{{ url_for('promotions') }}">
+                <span>◇</span>
+                Promo Program
+            </a>
+
+            <a href="{{ url_for('service_reminder') }}">
+                <span>▦</span>
+                Jadwal Servis
+            </a>
+
+            <a href="{{ url_for('ticket_create') }}">
+                <span>◉</span>
+                Buat Tiket
+            </a>
+
+            <a href="{{ url_for('monthly_komtrax') }}">
+                <span>▥</span>
+                Laporan KOMTRAX
+            </a>
+
+            <a href="{{ url_for('maintenance') }}">
+                <span>⚙</span>
+                Manajemen Perawatan
+            </a>
+
+        </div>
+
+    </article>
+
+</section>
+
+<footer>
+    BARA INDUSTRIES
+    <span>•</span>
+    Prototype pengembangan internal
+</footer>
+
+<!-- JAVASCRIPT DASHBOARD -->
+<script>
+    // Mempertahankan data yang sebelumnya dibaca dari document.body
+    const dashboardData = document.getElementById("dashboardData");
+
+    if (dashboardData) {
+        document.body.dataset.operating = dashboardData.dataset.operating;
+        document.body.dataset.maintenance = dashboardData.dataset.maintenance;
+        document.body.dataset.inactive = dashboardData.dataset.inactive;
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+<script>
+    (() => {
+        const canvas = document.getElementById("monthlyKOMTRAXChart");
+
+        if (!canvas || typeof Chart === "undefined") return;
+
+        new Chart(canvas, {
+            type: "bar",
+
+            data: {
+                labels: {{ analytics.monthly.labels | tojson }},
+
+                datasets: [
+                    {
+                        label: "Operating Hours",
+                        data: {{ analytics.monthly.operating | tojson }},
+                        backgroundColor: "#e0b500",
+                        borderRadius: 6
+                    },
+                    {
+                        label: "Idle Hours",
+                        data: {{ analytics.monthly.idle | tojson }},
+                        backgroundColor: "#9aa6b2",
+                        borderRadius: 6
+                    }
+                ]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                interaction: {
+                    mode: "index",
+                    intersect: false
+                },
+
+                plugins: {
+                    legend: {
+                        position: "bottom"
+                    }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: "Jam"
+                        }
+                    }
+                }
+            }
+        });
+    })();
+</script>
+
+{% endblock %}

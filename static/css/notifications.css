@@ -1,0 +1,373 @@
+
+/* ==========================================
+   NOTIFICATION DROPDOWN - TOPBAR
+========================================== */
+
+.notification-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.notification-bell {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    font-size: 23px;
+    color: #252525;
+    transition: background .2s ease;
+}
+
+.notification-bell:hover {
+    background: #f1f2f4;
+}
+
+.bell-count {
+    position: absolute;
+    top: 2px;
+    right: 0;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    border-radius: 20px;
+    background: #e74c3c;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* DROPDOWN DEFAULT: HIDDEN */
+.notification-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 360px;
+    max-width: calc(100vw - 30px);
+    background: #fff;
+    border: 1px solid #e8eaed;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .14);
+    z-index: 9999;
+    overflow: hidden;
+}
+
+/* DROPDOWN OPEN */
+.notification-dropdown.show {
+    display: block;
+}
+
+.dropdown-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px;
+    border-bottom: 1px solid #edf0f2;
+}
+
+.dropdown-head strong {
+    display: block;
+    color: #20252b;
+    font-size: 15px;
+}
+
+.dropdown-head small {
+    display: block;
+    margin-top: 4px;
+    color: #89919b;
+    font-size: 12px;
+}
+
+.dropdown-head a {
+    color: #9b7800;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.dropdown-head a:hover {
+    text-decoration: underline;
+}
+
+.dropdown-list {
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.dropdown-notification {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 15px;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid #f0f1f2;
+    transition: background .2s ease;
+}
+
+.dropdown-notification:hover {
+    background: #f8f9fa;
+}
+
+.dropdown-notification.unread {
+    background: #fffdf3;
+}
+
+.dropdown-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #f0f2f5;
+}
+
+.dropdown-icon.critical {
+    color: #c33;
+    background: #fde8e8;
+}
+
+.dropdown-icon.warning {
+    color: #986b00;
+    background: #fff3d5;
+}
+
+.dropdown-icon.info {
+    color: #2467a8;
+    background: #e8f2ff;
+}
+
+.dropdown-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.dropdown-copy strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #252a31;
+    font-size: 13px;
+}
+
+.dropdown-copy small {
+    display: block;
+    color: #69727d;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.dropdown-copy time {
+    display: block;
+    margin-top: 6px;
+    color: #9aa1aa;
+    font-size: 10px;
+}
+
+.unread-indicator {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: #e5b900;
+}
+
+.dropdown-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+.dropdown-empty span {
+    font-size: 26px;
+    color: #a0a7af;
+}
+
+.dropdown-empty strong {
+    color: #333;
+    font-size: 13px;
+}
+
+.dropdown-empty small {
+    color: #89919b;
+    font-size: 11px;
+}
+
+.dropdown-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 17px;
+    border-top: 1px solid #edf0f2;
+    color: #8b6b00;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.dropdown-footer:hover {
+    background: #fffbea;
+}
+
+/* NOTIFICATION CENTER */
+.notification-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.notification-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 17px;
+    background: #fff;
+    border: 1px solid #e8eaed;
+    border-radius: 13px;
+}
+
+.notification-card.unread {
+    border-left: 4px solid #f0c400;
+    background: #fffefa;
+}
+
+.notification-card.inactive {
+    opacity: .62;
+}
+
+.notification-mark {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: #f0f2f5;
+    font-size: 20px;
+}
+
+.notification-mark.critical {
+    background: #fde8e8;
+    color: #c33;
+}
+
+.notification-mark.warning {
+    background: #fff3d5;
+    color: #986b00;
+}
+
+.notification-mark.info {
+    background: #e8f2ff;
+    color: #2467a8;
+}
+
+.notification-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.notification-title-row h3 {
+    font-size: 15px;
+    margin: 0;
+}
+
+.notification-body p {
+    font-size: 13px;
+    color: #59616b;
+    margin: 8px 0;
+}
+
+.notification-body small {
+    font-size: 11px;
+    color: #8a929b;
+}
+
+.severity {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 7px;
+    border-radius: 20px;
+    background: #f0f2f5;
+}
+
+.severity.critical {
+    background: #fde8e8;
+    color: #b22;
+}
+
+.severity.warning {
+    background: #fff3d5;
+    color: #8a6200;
+}
+
+.severity.info {
+    background: #e8f2ff;
+    color: #2467a8;
+}
+
+.empty-notifications {
+    text-align: center;
+    background: #fff;
+    border: 1px dashed #d8dde3;
+    border-radius: 13px;
+    padding: 42px;
+    color: #737d88;
+}
+
+.empty-notifications strong {
+    color: #333;
+}
+
+.empty-notifications p {
+    font-size: 13px;
+}
+
+@media (max-width: 800px) {
+    .notification-card {
+        flex-wrap: wrap;
+    }
+
+    .notification-card form {
+        margin-left: 54px;
+    }
+
+    .notification-dropdown {
+        right: -55px;
+        width: 340px;
+    }
+}
+
+@media (max-width: 420px) {
+    .notification-dropdown {
+        right: -65px;
+        width: calc(100vw - 25px);
+    }
+}

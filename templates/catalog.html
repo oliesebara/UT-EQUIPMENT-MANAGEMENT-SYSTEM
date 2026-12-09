@@ -1,0 +1,181 @@
+
+{% extends "base.html" %}
+{% block title %}Katalog Produk | UT Equipment Monitor{% endblock %}
+
+{% block content %}
+<section class="catalog-hero">
+  <div>
+    <p class="eyebrow">KLIKUT / PART ONLINE TRANSACTION</p>
+    <h1>Katalog Produk</h1>
+    <p>Temukan suku cadang dari katalog publik KlikUT dalam satu tempat.</p>
+  </div>
+  <div class="catalog-hero-mark">UT<span>PARTS</span></div>
+</section>
+
+<div class="catalog-toolbar">
+  <div>
+    <h2>Semua Produk</h2>
+    <p>{{ total }} produk tersimpan di database lokal</p>
+  </div>
+
+  <form class="search-form" method="get" action="{{ url_for('catalog') }}">
+    <input name="q" value="{{ q }}"
+           placeholder="Cari nama produk atau part number...">
+    {% if brand %}
+      <input type="hidden" name="brand" value="{{ brand }}">
+    {% endif %}
+    <input type="hidden" name="sort" value="{{ sort }}">
+    <button type="submit">Cari</button>
+  </form>
+</div>
+
+{% if last_sync %}
+<div class="sync-info">
+  Sinkronisasi terakhir:
+  {{ last_sync['finished_at'] or 'Belum selesai' }}
+  · Status: {{ last_sync['status'] }}
+  · Produk ditemukan: {{ last_sync['products_found'] }}
+</div>
+{% else %}
+<div class="sync-info">
+  Belum ada sinkronisasi. Jalankan scraper untuk mengisi katalog produk.
+</div>
+{% endif %}
+
+<div class="catalog-layout">
+  <aside class="filter-panel">
+    <h3>Filter Produk</h3>
+
+    <form method="get" action="{{ url_for('catalog') }}">
+      <label>Cari produk</label>
+      <input name="q" value="{{ q }}" placeholder="Nama atau part number">
+
+      <label>Brand</label>
+      <select name="brand">
+        <option value="">Semua Brand</option>
+        {% for b in brands %}
+          <option value="{{ b }}" {% if brand == b %}selected{% endif %}>
+            {{ b }}
+          </option>
+        {% endfor %}
+      </select>
+
+      <label>Urutkan</label>
+      <select name="sort">
+        <option value="newest" {% if sort == 'newest' %}selected{% endif %}>
+          Nama produk
+        </option>
+        <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>
+          Harga termurah
+        </option>
+        <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>
+          Harga termahal
+        </option>
+      </select>
+
+      <button class="filter-button" type="submit">Terapkan Filter</button>
+      <a class="reset-link app-reset-link" href="{{ url_for('catalog') }}" data-app-reset="true">Reset filter</a>
+    </form>
+  </aside>
+
+  <section class="product-area">
+    <div class="catalog-result-info">
+      Menampilkan
+      {{ products|length }} dari {{ total }} produk
+    </div>
+
+    {% if products %}
+      <div class="product-grid">
+        {% for p in products %}
+          <a class="product-card"
+             href="{{ url_for('product_detail', product_id=p['id']) }}">
+
+            <div class="product-image">
+              {% if p['image_url'] %}
+                <img
+                  src="{{ p['image_url'] }}"
+                  alt="{{ p['product_name'] }}"
+                  loading="lazy"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                >
+                <span class="image-fallback" style="display:none;">
+                  UT PARTS
+                </span>
+              {% else %}
+                <span class="image-fallback">UT PARTS</span>
+              {% endif %}
+            </div>
+
+            <div class="product-meta">
+              {{ p['brand'] or 'Brand tidak diketahui' }}
+            </div>
+
+            <h3>{{ p['product_name'] }}</h3>
+
+            <p class="part-number">
+              Part Number: {{ p['part_number'] or '-' }}
+            </p>
+
+            {% if p['original_price'] %}
+              <div class="old-price">
+                Rp{{ "{:,.0f}".format(p['original_price']).replace(",", ".") }}
+              </div>
+            {% endif %}
+
+            {% if p['promo_price'] %}
+              <div class="price">
+                Rp{{ "{:,.0f}".format(p['promo_price']).replace(",", ".") }}
+              </div>
+            {% else %}
+              <div class="price">Harga tidak tersedia</div>
+            {% endif %}
+
+            {% if p['discount'] %}
+              <span class="discount">
+                {{ p['discount']|round|int }}% OFF
+              </span>
+            {% endif %}
+
+            <div class="sold">
+              Terjual:
+              {{ p['sold_count'] if p['sold_count'] is not none else '-' }}
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+
+    {% else %}
+      <div class="empty-state">
+        <div>▣</div>
+        <h3>Produk tidak ditemukan</h3>
+        <p>Coba ubah kata pencarian atau filter brand.</p>
+        <a href="{{ url_for('catalog') }}">Lihat semua produk</a>
+      </div>
+    {% endif %}
+
+    {% if pages > 1 %}
+      <nav class="pagination">
+        {% if page > 1 %}
+          <a href="{{ url_for('catalog', q=q, brand=brand, sort=sort, page=page-1) }}">
+            &laquo;
+          </a>
+        {% endif %}
+
+        {% for n in range(1, pages+1) %}
+          <a
+            class="{% if n == page %}current{% endif %}"
+            href="{{ url_for('catalog', q=q, brand=brand, sort=sort, page=n) }}">
+            {{ n }}
+          </a>
+        {% endfor %}
+
+        {% if page < pages %}
+          <a href="{{ url_for('catalog', q=q, brand=brand, sort=sort, page=page+1) }}">
+            &raquo;
+          </a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

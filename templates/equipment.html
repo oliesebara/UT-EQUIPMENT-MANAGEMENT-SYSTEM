@@ -1,0 +1,223 @@
+
+{% extends "base.html" %}
+
+{% block title %}Equipment Monitoring | UT Equipment Monitor{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/equipment.css') }}">
+
+<div class="equipment-page">
+
+    <!-- PAGE HEADER -->
+    <div class="page-heading">
+        <div>
+            <h1>Equipment Monitoring</h1>
+            <p>Kelola dan pantau informasi unit alat berat.</p>
+        </div>
+
+        <a href="{{ url_for('equipment_create') }}"
+           class="equipment-btn equipment-btn-primary">
+            + Tambah Unit
+        </a>
+    </div>
+
+    <!-- FLASH MESSAGE -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="equipment-alert {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- SUMMARY CARDS -->
+    <div class="equipment-summary">
+
+        <div class="equipment-stat">
+            <div class="equipment-stat-label">Total Unit</div>
+            <div class="equipment-stat-value">{{ summary.total_units }}</div>
+            <div class="equipment-stat-note">Seluruh unit terdaftar</div>
+        </div>
+
+        <div class="equipment-stat">
+            <div class="equipment-stat-label">Operational</div>
+            <div class="equipment-stat-value">{{ summary.operating }}</div>
+            <div class="equipment-stat-note">Unit beroperasi</div>
+        </div>
+
+        <div class="equipment-stat">
+            <div class="equipment-stat-label">Maintenance</div>
+            <div class="equipment-stat-value">{{ summary.maintenance }}</div>
+            <div class="equipment-stat-note">Unit dalam perawatan</div>
+        </div>
+
+        <div class="equipment-stat">
+            <div class="equipment-stat-label">Inactive</div>
+            <div class="equipment-stat-value">{{ summary.inactive }}</div>
+            <div class="equipment-stat-note">Unit tidak aktif</div>
+        </div>
+
+    </div>
+
+    <!-- EQUIPMENT TABLE -->
+    <div class="equipment-panel">
+
+        <div class="equipment-panel-header">
+            <h2>Daftar Equipment</h2>
+
+            <form method="GET"
+                  action="{{ url_for('equipment') }}"
+                  class="equipment-filter">
+
+                <input
+                    type="text"
+                    name="q"
+                    class="equipment-input"
+                    placeholder="Cari kode atau nama unit..."
+                    value="{{ q }}"
+                >
+
+                <select name="status" class="equipment-select">
+                    <option value="">Semua Status</option>
+                    <option value="Operational"
+                        {% if status == 'Operational' %}selected{% endif %}>
+                        Operational
+                    </option>
+                    <option value="Maintenance"
+                        {% if status == 'Maintenance' %}selected{% endif %}>
+                        Maintenance
+                    </option>
+                    <option value="Inactive"
+                        {% if status == 'Inactive' %}selected{% endif %}>
+                        Inactive
+                    </option>
+                </select>
+
+                <button type="submit"
+                        class="equipment-btn equipment-btn-primary">
+                    Cari
+                </button>
+
+                {% if q or status %}
+                    <a href="{{ url_for('equipment') }}" data-app-reset="true"
+                       class="equipment-btn equipment-btn-secondary">
+                        Reset
+                    </a>
+                {% endif %}
+
+            </form>
+        </div>
+
+        <div class="equipment-table-wrapper">
+            <table class="equipment-table">
+
+                <thead>
+                    <tr>
+                        <th>Kode Unit</th>
+                        <th>Brand / Model</th>
+                        <th>Serial Number</th>
+                        <th>Lokasi</th>
+                        <th>Operating Hours</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for unit in equipment_list %}
+                    <tr>
+
+                        <td>
+                            <div class="equipment-unit-code">
+                                {{ unit.unit_code }}
+                            </div>
+                            <div class="equipment-unit-name">
+                                {{ unit.unit_name }}
+                            </div>
+                        </td>
+
+                        <td>
+                            {{ unit.brand or '-' }}<br>
+                            <span class="equipment-unit-name">
+                                {{ unit.model or '-' }}
+                            </span>
+                        </td>
+
+                        <td>{{ unit.serial_number or '-' }}</td>
+
+                        <td>{{ unit.location or '-' }}</td>
+
+                        <td>
+                            {{ "{:,.1f}".format(unit.operating_hours or 0) }}
+                            jam
+                        </td>
+
+                        <td>
+                            {% if unit.status == 'Operational' %}
+                                <span class="equipment-status status-operational">
+                                    Operational
+                                </span>
+                            {% elif unit.status == 'Maintenance' %}
+                                <span class="equipment-status status-maintenance">
+                                    Maintenance
+                                </span>
+                            {% else %}
+                                <span class="equipment-status status-inactive">
+                                    Inactive
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <!-- ACTION BUTTONS -->
+                        <td>
+                            <div class="equipment-actions">
+
+                                <a href="{{ url_for('equipment_detail', equipment_id=unit.id) }}"
+                                   class="equipment-action-link">
+                                    Detail
+                                </a>
+
+                                <a href="{{ url_for('equipment_edit', equipment_id=unit.id) }}"
+                                   class="equipment-action-link">
+                                    Edit
+                                </a>
+
+                                <form method="POST"
+                                      action="{{ url_for('equipment_delete', equipment_id=unit.id) }}"
+                                      onsubmit="return confirm('Yakin ingin menghapus unit {{ unit.unit_code }}?')">
+
+                                    <button type="submit"
+                                            class="equipment-action-link delete">
+                                        Hapus
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="7" class="equipment-empty">
+                            <strong>Belum ada data equipment</strong>
+                            <br><br>
+                            Tambahkan unit untuk mulai menggunakan Equipment Monitoring.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

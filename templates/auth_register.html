@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daftar | BARA INDUSTRIES</title><link rel="stylesheet" href="{{ url_for('static',filename='css/auth.css') }}"></head>
+<body class="auth-body"><main class="auth-card">
+<div class="auth-brand"><img src="{{ url_for('static',filename='img/ut-equipment-monitor-logo.webp') }}" alt="UT Equipment Monitor"></div>
+<span class="auth-eyebrow">REGISTRASI PENGGUNA</span><h1>Daftar BARA INDUSTRIES</h1><p>Gunakan akun Google yang aktif. Pendaftaran akan menunggu persetujuan Admin sebelum kamu dapat mengakses aplikasi.</p>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="auth-flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+{% if google_ready %}<a class="google-button" href="{{ url_for('google_login',flow='register') }}"><span class="google-g">G</span> Daftar dengan Google</a>
+{% else %}<div class="auth-warning">Google OAuth belum dikonfigurasi. Hubungi Admin BARA INDUSTRIES.</div>{% endif %}
+<div class="auth-foot"><a href="{{ url_for('login') }}">Kembali ke Login</a></div>
+</main></body></html>

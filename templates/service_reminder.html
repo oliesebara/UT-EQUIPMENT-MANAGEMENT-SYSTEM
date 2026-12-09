@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Service Reminder - UT Equipment Monitor{% endblock %}
+{% block content %}
+<div class="sr-page">
+    <div class="sr-heading">
+        <div>
+            <p class="sr-eyebrow">MAINTENANCE MONITORING</p>
+            <h1>Service Reminder</h1>
+            <p>Pantau jadwal perawatan equipment berdasarkan jadwal maintenance yang tersimpan.</p>
+            <small>Pengingat dihitung dari tanggal jadwal maintenance. Data ini mengikuti jadwal yang dimasukkan ke aplikasi.</small>
+        </div>
+        <a class="sr-btn primary" href="{{ url_for('maintenance_create') }}">+ Buat Jadwal Maintenance</a>
+    </div>
+
+    <div class="sr-stats">
+        <article class="sr-stat">
+            <span>Total Pengingat Aktif</span>
+            <strong>{{ summary.total }}</strong>
+            <small>Scheduled dan In Progress</small>
+        </article>
+        <article class="sr-stat overdue">
+            <span>Terlambat</span>
+            <strong>{{ summary.overdue }}</strong>
+            <small>Lewat dari tanggal jadwal</small>
+        </article>
+        <article class="sr-stat today">
+            <span>Jadwal Hari Ini</span>
+            <strong>{{ summary.today }}</strong>
+            <small>Perlu ditindaklanjuti hari ini</small>
+        </article>
+        <article class="sr-stat soon">
+            <span>Dalam 7 Hari</span>
+            <strong>{{ summary.soon }}</strong>
+            <small>Jadwal yang semakin dekat</small>
+        </article>
+    </div>
+
+    <form class="sr-filter" method="get">
+        <input type="search" name="q" value="{{ q }}" placeholder="Cari kode unit, nama equipment, atau jenis servis...">
+        <select name="status">
+            <option value="">Semua Status Pengingat</option>
+            <option value="overdue" {% if reminder_filter == 'overdue' %}selected{% endif %}>Terlambat</option>
+            <option value="today" {% if reminder_filter == 'today' %}selected{% endif %}>Hari Ini</option>
+            <option value="soon" {% if reminder_filter == 'soon' %}selected{% endif %}>Segera (1–7 hari)</option>
+            <option value="scheduled" {% if reminder_filter == 'scheduled' %}selected{% endif %}>Terjadwal</option>
+        </select>
+        <button class="sr-btn primary" type="submit">Cari</button>
+        <a class="sr-btn app-reset-link" href="{{ url_for('service_reminder') }}" data-app-reset="true">Reset</a>
+    </form>
+
+    <div class="sr-table-wrap">
+        <table class="sr-table">
+            <thead>
+                <tr>
+                    <th>Equipment</th>
+                    <th>Jenis Maintenance</th>
+                    <th>Lokasi</th>
+                    <th>Operating Hours</th>
+                    <th>Tanggal Servis</th>
+                    <th>Pengingat</th>
+                    <th>Status Jadwal</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in reminders %}
+                <tr>
+                    <td>
+                        <strong>{{ item.unit_code }}</strong>
+                        <small>{{ item.unit_name }}</small>
+                        <small>{{ item.brand or '' }} {{ item.model or '' }}</small>
+                    </td>
+                    <td>
+                        <strong>{{ item.maintenance_type }}</strong>
+                        <small>{{ item.description or 'Tidak ada keterangan' }}</small>
+                    </td>
+                    <td>{{ item.location or '-' }}</td>
+                    <td>{{ item.operating_hours or 0 }} jam</td>
+                    <td>{{ item.scheduled_date }}</td>
+                    <td><span class="sr-pill {{ item.status_key }}">{{ item.reminder_status }}</span><small>{{ item.status_note }}</small></td>
+                    <td>{{ item.schedule_status }}</td>
+                    <td class="sr-actions">
+                        <a href="{{ url_for('maintenance_edit', schedule_id=item.id) }}">Edit</a>
+                        <a href="{{ url_for('maintenance_complete', schedule_id=item.id) }}">Selesaikan</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="8" class="sr-empty">Belum ada jadwal maintenance aktif yang perlu diingatkan. Tambahkan jadwal melalui tombol “Buat Jadwal Maintenance”.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="sr-note">Catatan: kategori Terlambat, Hari Ini, Segera, dan Terjadwal dihitung otomatis berdasarkan tanggal saat halaman dibuka. Pengingat ini belum menggunakan interval operating hours karena data interval servis belum tersedia di database.</p>
+</div>
+{% endblock %}

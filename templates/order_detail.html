@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Detail Order {{ item.order_number }} | UT Equipment Monitor{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">ORDER TRACKING</span><h1>Detail Order</h1><p>{{ item.order_number }}</p></div><div><a class="secondary-btn" href="{{ url_for('orders') }}">← Kembali</a> <a class="primary-btn" href="{{ url_for('order_edit',order_id=item.id) }}">Edit Order</a></div></div>
+<div class="detail-card"><div class="detail-grid">
+<div><small>Nomor Order</small><strong>{{ item.order_number }}</strong></div><div><small>Status</small><strong>{{ item.status }}</strong></div>
+<div><small>Pelanggan / Unit</small><strong>{{ item.customer_name }}</strong></div><div><small>Nama Spare Part</small><strong>{{ item.part_name }}</strong></div>
+<div><small>Part Number</small><strong>{{ item.part_number or '-' }}</strong></div><div><small>Jumlah</small><strong>{{ item.quantity }}</strong></div>
+<div><small>Tanggal Order</small><strong>{{ item.order_date }}</strong></div><div><small>Estimasi Selesai</small><strong>{{ item.expected_date or '-' }}</strong></div>
+<div class="wide"><small>Catatan</small><p>{{ item.notes or 'Tidak ada catatan.' }}</p></div>
+</div></div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}My Ticket | UT Equipment Monitor{% endblock %}
+{% block content %}
+<section class="ticket-page">
+ <div class="ticket-heading"><div><span class="ticket-eyebrow">SERVICE DESK</span><h1>My Ticket</h1><p>Kelola laporan Internal / IT Support dan Equipment Support.</p></div><a class="ticket-primary-btn" href="{{ url_for('ticket_create') }}">＋ Buat Tiket</a></div>
+ <div class="ticket-stats"><article><span>Total Tiket</span><strong>{{ summary.total }}</strong></article><article><span>Open</span><strong>{{ summary.open }}</strong></article><article><span>In Progress</span><strong>{{ summary.in_progress }}</strong></article><article><span>Resolved / Closed</span><strong>{{ summary.resolved }}</strong></article></div>
+ <form class="ticket-filter" method="get"><input type="search" name="q" value="{{ q }}" placeholder="Cari nomor, judul, pelapor, atau unit..."><select name="type"><option value="">Semua Jenis Tiket</option>{% for v in ticket_types %}<option value="{{ v }}" {% if ticket_type==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select><select name="status"><option value="">Semua Status</option>{% for v in statuses %}<option value="{{ v }}" {% if status==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select><button>Filter</button><a href="{{ url_for('tickets') }}">Reset</a></form>
+ <div class="ticket-table-wrap"><table class="ticket-table"><thead><tr><th>Ticket</th><th>Jenis / Kategori</th><th>Pelapor</th><th>Prioritas</th><th>Status</th><th>Dibuat</th><th></th></tr></thead><tbody>
+ {% for x in items %}<tr><td><a class="ticket-number" href="{{ url_for('ticket_detail',ticket_id=x.id) }}">{{ x.ticket_number }}</a><strong>{{ x.title }}</strong><small>{{ x.unit_code or 'Tanpa unit terkait' }}</small></td><td>{{ x.ticket_type }}<small>{{ x.category }}</small></td><td>{{ x.reporter_name }}</td><td><span class="ticket-pill priority-{{ x.priority|lower }}">{{ x.priority }}</span></td><td><span class="ticket-pill status-{{ x.status|lower|replace(' ','-') }}">{{ x.status }}</span></td><td>{{ x.created_at[:16].replace('T',' ') }}</td><td><a class="ticket-view-link" href="{{ url_for('ticket_detail',ticket_id=x.id) }}">Detail →</a></td></tr>
+ {% else %}<tr><td colspan="7" class="ticket-empty">Belum ada tiket. Klik “Buat Tiket” untuk membuat laporan pertama.</td></tr>{% endfor %}
+ </tbody></table></div><p class="ticket-footnote">Nama pelapor dan petugas masih diinput manual karena autentikasi belum diaktifkan.</p>
+</section>
+{% endblock %}

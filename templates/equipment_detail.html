@@ -1,0 +1,215 @@
+
+{% extends "base.html" %}
+
+{% block title %}Detail Equipment - UT Equipment Monitor{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/equipment.css') }}">
+
+<div class="equipment-page">
+
+    <!-- Header -->
+    <div class="page-heading">
+        <div>
+            <h1>Detail Equipment</h1>
+            <p>Informasi lengkap unit equipment dan riwayat pemeliharaan.</p>
+        </div>
+
+        <div class="equipment-actions">
+            <a href="{{ url_for('equipment_edit', equipment_id=unit.id) }}"
+               class="equipment-btn equipment-btn-primary">
+                Edit Equipment
+            </a>
+
+            <a href="{{ url_for('equipment') }}" class="equipment-btn">
+                Kembali
+            </a>
+        </div>
+    </div>
+
+    <!-- Informasi utama -->
+    <div class="equipment-summary">
+
+        <div class="equipment-stat">
+            <span class="equipment-stat-label">Unit Code</span>
+            <h3>{{ unit.unit_code }}</h3>
+        </div>
+
+        <div class="equipment-stat">
+            <span class="equipment-stat-label">Equipment Name</span>
+            <h3>{{ unit.unit_name }}</h3>
+        </div>
+
+        <div class="equipment-stat">
+            <span class="equipment-stat-label">Operating Hours</span>
+            <h3>{{ "{:,.0f}".format(unit.operating_hours or 0) }} Hours</h3>
+        </div>
+
+        <div class="equipment-stat">
+            <span class="equipment-stat-label">Status</span>
+            <h3>
+                <span class="equipment-status
+                    {% if unit.status == 'Operational' %}status-operational
+                    {% elif unit.status == 'Maintenance' %}status-maintenance
+                    {% else %}status-inactive{% endif %}">
+                    {{ unit.status }}
+                </span>
+            </h3>
+        </div>
+
+    </div>
+
+    <!-- Informasi Equipment -->
+    <div class="equipment-panel">
+        <div class="equipment-panel-header">
+            <h2>Informasi Equipment</h2>
+        </div>
+
+        <div class="equipment-panel-body">
+            <table class="equipment-table">
+                <tbody>
+                    <tr>
+                        <th>Unit Code</th>
+                        <td>{{ unit.unit_code or '-' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Unit Name</th>
+                        <td>{{ unit.unit_name or '-' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Brand</th>
+                        <td>{{ unit.brand or '-' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Model</th>
+                        <td>{{ unit.model or '-' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Serial Number</th>
+                        <td>{{ unit.serial_number or '-' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Location</th>
+                        <td>{{ unit.location or '-' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Operating Hours</th>
+                        <td>{{ "{:,.0f}".format(unit.operating_hours or 0) }} Hours</td>
+                    </tr>
+                    <tr>
+                        <th>Status</th>
+                        <td>{{ unit.status or '-' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Condition Notes</th>
+                        <td>{{ unit.condition_notes or '-' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Created At</th>
+                        <td>{{ unit.created_at or '-' }}</td>
+                    </tr>
+                    <tr>
+                        <th>Last Updated</th>
+                        <td>{{ unit.updated_at or '-' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Maintenance Schedule -->
+    <div class="equipment-panel">
+        <div class="equipment-panel-header">
+            <h2>Maintenance Schedule</h2>
+        </div>
+
+        <div class="equipment-panel-body">
+
+            {% if maintenance_schedules %}
+                <div class="table-responsive">
+                    <table class="equipment-table">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Maintenance Type</th>
+                                <th>Scheduled Date</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for schedule in maintenance_schedules %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>{{ schedule.maintenance_type or '-' }}</td>
+                                <td>{{ schedule.scheduled_date or '-' }}</td>
+                                <td>{{ schedule.description or '-' }}</td>
+                                <td>{{ schedule.status or '-' }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="empty-state">
+                    Belum ada jadwal maintenance untuk equipment ini.
+                </p>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- Maintenance History -->
+    <div class="equipment-panel">
+        <div class="equipment-panel-header">
+            <h2>Maintenance History</h2>
+        </div>
+
+        <div class="equipment-panel-body">
+
+            {% if maintenance_history %}
+                <div class="table-responsive">
+                    <table class="equipment-table">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Maintenance Date</th>
+                                <th>Maintenance Type</th>
+                                <th>Description</th>
+                                <th>Technician</th>
+                                <th>Cost</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for item in maintenance_history %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>{{ item.maintenance_date or '-' }}</td>
+                                <td>{{ item.maintenance_type or '-' }}</td>
+                                <td>{{ item.description or '-' }}</td>
+                                <td>{{ item.technician or '-' }}</td>
+                                <td>
+                                    {% if item.cost is not none %}
+                                        {{ "Rp {:,.0f}".format(item.cost) }}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="empty-state">
+                    Belum ada riwayat maintenance untuk equipment ini.
+                </p>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

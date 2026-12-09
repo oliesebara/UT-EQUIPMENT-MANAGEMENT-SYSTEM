@@ -1,0 +1,181 @@
+
+{% extends "base.html" %}
+
+{% block title %}Maintenance Management | UT Equipment Monitor{% endblock %}
+
+{% block content %}
+<style>
+.maintenance-page{max-width:1400px;margin:0 auto;padding:24px}
+.maintenance-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.maintenance-head h1{margin:0 0 6px}
+.maintenance-muted{color:#77808c}
+.maintenance-btn{display:inline-block;padding:10px 15px;border-radius:9px;text-decoration:none;border:0;cursor:pointer;font-weight:600;background:#f0f2f5;color:#273142}
+.maintenance-primary{background:#f5a623;color:#191919}
+.maintenance-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
+.maintenance-stat,.maintenance-panel{background:#fff;border:1px solid #e5e7eb;border-radius:13px;padding:16px}
+.maintenance-stat strong{display:block;font-size:25px;margin-top:8px}
+.maintenance-filter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.maintenance-filter input,.maintenance-filter select{padding:11px;border:1px solid #d6dbe1;border-radius:8px;min-width:0}
+.maintenance-filter input{flex:1;min-width:200px}
+.maintenance-table-wrap{overflow-x:auto}
+.maintenance-table{width:100%;border-collapse:collapse;min-width:850px}
+.maintenance-table th,.maintenance-table td{text-align:left;padding:13px 10px;border-bottom:1px solid #e8ebef}
+.maintenance-table th{font-size:12px;color:#77808c;text-transform:uppercase}
+.maintenance-actions{display:flex;gap:7px;flex-wrap:wrap}
+.maintenance-actions form{display:inline}
+.maintenance-small{padding:7px 9px;font-size:12px}
+.maintenance-status{display:inline-block;padding:5px 9px;border-radius:20px;background:#eef1f5;font-size:12px}
+.maintenance-status.Completed{background:#dff5e7;color:#176b38}
+.maintenance-status.Cancelled{background:#fee5e5;color:#a52a2a}
+.maintenance-status.Scheduled{background:#fff2d8;color:#875600}
+.maintenance-status.In\ Progress{background:#e4efff;color:#205a9b}
+.maintenance-empty{text-align:center;padding:30px;color:#77808c}
+@media(max-width:600px){.maintenance-page{padding:14px}}
+</style>
+
+<div class="maintenance-page">
+
+    <div class="maintenance-head">
+        <div>
+            <h1>Maintenance Management</h1>
+            <div class="maintenance-muted">
+                Kelola jadwal dan pencatatan perawatan equipment.
+            </div>
+        </div>
+
+        <a class="maintenance-btn maintenance-primary"
+           href="{{ url_for('maintenance_create') }}">
+            + Tambah Jadwal
+        </a>
+    </div>
+
+    <div class="maintenance-stats">
+        <div class="maintenance-stat">
+            <span class="maintenance-muted">Total Jadwal</span>
+            <strong>{{ summary.total }}</strong>
+        </div>
+
+        <div class="maintenance-stat">
+            <span class="maintenance-muted">Terjadwal</span>
+            <strong>{{ summary.scheduled }}</strong>
+        </div>
+
+        <div class="maintenance-stat">
+            <span class="maintenance-muted">Dalam Proses</span>
+            <strong>{{ summary.in_progress }}</strong>
+        </div>
+
+        <div class="maintenance-stat">
+            <span class="maintenance-muted">Selesai</span>
+            <strong>{{ summary.completed }}</strong>
+        </div>
+    </div>
+
+    <div class="maintenance-panel">
+
+        <form class="maintenance-filter" method="get"
+              action="{{ url_for('maintenance') }}">
+
+            <input type="search" name="q"
+                   value="{{ q }}"
+                   placeholder="Cari unit atau jenis maintenance...">
+
+            <select name="status">
+                <option value="">Semua Status</option>
+                {% for item in statuses %}
+                <option value="{{ item }}"
+                    {% if status == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <button class="maintenance-btn maintenance-primary" type="submit">
+                Filter
+            </button>
+
+            <a class="maintenance-btn app-reset-link" href="{{ url_for('maintenance') }}" data-app-reset="true">
+                Reset
+            </a>
+        </form>
+
+        <div class="maintenance-table-wrap">
+            <table class="maintenance-table">
+                <thead>
+                    <tr>
+                        <th>Equipment</th>
+                        <th>Jenis</th>
+                        <th>Tanggal</th>
+                        <th>Status</th>
+                        <th>Deskripsi</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in schedules %}
+                    <tr>
+                        <td>
+                            <strong>{{ item.unit_code }}</strong><br>
+                            <span class="maintenance-muted">
+                                {{ item.unit_name }}
+                            </span>
+                        </td>
+
+                        <td>{{ item.maintenance_type }}</td>
+                        <td>{{ item.scheduled_date }}</td>
+
+                        <td>
+                            <span class="maintenance-status {{ item.status }}">
+                                {{ item.status }}
+                            </span>
+                        </td>
+
+                        <td>{{ item.description or '-' }}</td>
+
+                        <td>
+                            <div class="maintenance-actions">
+
+                                {% if item.status != 'Completed' %}
+                                <a class="maintenance-btn maintenance-small"
+                                   href="{{ url_for('maintenance_edit', schedule_id=item.id) }}">
+                                    Edit
+                                </a>
+                                {% endif %}
+
+                                {% if item.status in ['Scheduled', 'In Progress'] %}
+                                <a class="maintenance-btn maintenance-primary maintenance-small"
+                                   href="{{ url_for('maintenance_complete', schedule_id=item.id) }}">
+                                    Selesaikan
+                                </a>
+                                {% endif %}
+
+                                {% if item.status != 'Completed' %}
+                                <form method="post"
+                                      action="{{ url_for('maintenance_delete', schedule_id=item.id) }}"
+                                      onsubmit="return confirm('Hapus jadwal maintenance ini?')">
+                                    <button class="maintenance-btn maintenance-small"
+                                            type="submit">
+                                        Hapus
+                                    </button>
+                                </form>
+                                {% endif %}
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="maintenance-empty">
+                            Belum ada jadwal maintenance.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

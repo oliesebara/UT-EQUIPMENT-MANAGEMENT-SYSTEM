@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ form_title }} | UT Equipment Monitor{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">ORDER TRACKING</span><h1>{{ form_title }}</h1><p>Lengkapi informasi pesanan spare part.</p></div><a class="secondary-btn" href="{{ url_for('orders') }}">← Kembali</a></div>
+<form class="order-form" method="post">
+ <label>Nomor Order *<input name="order_number" required value="{{ item.get('order_number','') }}" placeholder="Contoh: PO-UT-0001"></label>
+ <label>Nama Pelanggan / Unit *<input name="customer_name" required value="{{ item.get('customer_name','') }}" placeholder="Nama pelanggan atau unit pemesan"></label>
+ <label>Part Number<input name="part_number" value="{{ item.get('part_number','') }}"></label>
+ <label>Nama Spare Part *<input name="part_name" required value="{{ item.get('part_name','') }}"></label>
+ <label>Jumlah *<input type="number" name="quantity" min="1" required value="{{ item.get('quantity',1) }}"></label>
+ <label>Tanggal Order *<input type="date" name="order_date" required value="{{ item.get('order_date','') }}"></label>
+ <label>Estimasi Selesai<input type="date" name="expected_date" value="{{ item.get('expected_date','') }}"></label>
+ <label>Status<select name="status">{% for s in statuses %}<option value="{{ s }}" {% if item.get('status','Pending')==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
+ <label class="full-field">Catatan<textarea name="notes" rows="4">{{ item.get('notes','') }}</textarea></label>
+ <div class="form-actions"><button class="primary-btn" type="submit">{{ submit_label }}</button><a class="secondary-btn" href="{{ url_for('orders') }}">Batal</a></div>
+</form>
+{% endblock %}

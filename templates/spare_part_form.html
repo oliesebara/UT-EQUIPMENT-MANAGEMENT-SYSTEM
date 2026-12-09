@@ -1,0 +1,195 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ form_title }} - UT Equipment Monitor{% endblock %}
+
+{% block content %}
+<div class="spare-page">
+
+    <div class="spare-heading">
+        <div>
+            <h1>{{ form_title }}</h1>
+            <p>Lengkapi informasi persediaan suku cadang.</p>
+        </div>
+        <a class="spare-btn" href="{{ url_for('spare_parts') }}">Kembali</a>
+    </div>
+
+    <form class="spare-form" method="post">
+
+        {% if not editing %}
+
+        <label>
+            Cari Spare Part
+            <input
+                type="search"
+                id="productSearch"
+                placeholder="Paste Part Number atau nama produk..."
+                autocomplete="off"
+            >
+        </label>
+
+        <label>
+            Produk Katalog KlikUT
+
+            <select name="product_id" id="productSelect" required>
+                <option value="">Pilih produk</option>
+
+                {% for p in products %}
+                <option
+                    value="{{ p.id }}"
+                    {% if item.get('product_id', '')|string == p.id|string %}selected{% endif %}
+                >
+                    {{ p.part_number or 'Tanpa part number' }} — {{ p.product_name }}{% if p.brand %} ({{ p.brand }}){% endif %}
+                </option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <p id="searchResult" class="form-note">
+            Ketik atau paste nomor part untuk mencari produk secara otomatis.
+        </p>
+
+        {% if not products %}
+        <p class="form-note">
+            Semua produk mungkin sudah terdaftar atau katalog belum berisi produk.
+        </p>
+        {% endif %}
+
+        {% else %}
+
+        <div class="readonly-product">
+            <strong>{{ item.part_number or '-' }} — {{ item.part_name }}</strong>
+            <span>{{ item.brand or '-' }}</span>
+        </div>
+
+        {% endif %}
+
+        <label>
+            Jumlah Stok
+            <input
+                type="number"
+                name="stock_quantity"
+                min="0"
+                step="1"
+                required
+                value="{{ item.get('stock_quantity', 0) }}"
+            >
+        </label>
+
+        <label>
+            Minimum Stok
+            <input
+                type="number"
+                name="minimum_stock"
+                min="0"
+                step="1"
+                required
+                value="{{ item.get('minimum_stock', 0) }}"
+            >
+        </label>
+
+        <label>
+            Lokasi Penyimpanan
+            <input
+                type="text"
+                name="storage_location"
+                maxlength="150"
+                placeholder="Contoh: Gudang A - Rak 02"
+                value="{{ item.get('storage_location', '') }}"
+            >
+        </label>
+
+        <p class="form-note">
+            Status dihitung otomatis: Habis jika stok 0,
+            Menipis jika stok di atas 0 dan sama dengan/di bawah minimum,
+            selain itu Aman.
+        </p>
+
+        <div class="spare-form-actions">
+            <button class="spare-btn primary" type="submit">
+                {{ submit_label }}
+            </button>
+
+            <a class="spare-btn" href="{{ url_for('spare_parts') }}">
+                Batal
+            </a>
+        </div>
+
+    </form>
+</div>
+
+{% if not editing %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("productSearch");
+    const productSelect = document.getElementById("productSelect");
+    const searchResult = document.getElementById("searchResult");
+
+    if (!searchInput || !productSelect) return;
+
+    // Simpan seluruh produk dari katalog saat halaman pertama dibuka.
+    const allOptions = Array.from(productSelect.options)
+        .slice(1)
+        .map(option => ({
+            value: option.value,
+            text: option.textContent.trim()
+        }));
+
+    function searchProducts() {
+        const keyword = searchInput.value.trim().toLowerCase();
+
+        // Simpan pilihan sebelumnya jika masih cocok.
+        const previousValue = productSelect.value;
+
+        const filteredProducts = allOptions.filter(product =>
+            product.text.toLowerCase().includes(keyword)
+        );
+
+        // Kosongkan daftar pilihan.
+        productSelect.innerHTML = "";
+
+        // Tambahkan pilihan awal.
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = keyword
+            ? "Pilih produk hasil pencarian"
+            : "Pilih produk";
+
+        productSelect.appendChild(placeholder);
+
+        // Tampilkan produk yang cocok.
+        filteredProducts.forEach(product => {
+            const option = document.createElement("option");
+            option.value = product.value;
+            option.textContent = product.text;
+            productSelect.appendChild(option);
+        });
+
+        // Pertahankan pilihan sebelumnya jika masih tersedia.
+        if (filteredProducts.some(p => p.value === previousValue)) {
+            productSelect.value = previousValue;
+        }
+
+        // Informasi jumlah hasil.
+        if (keyword) {
+            if (filteredProducts.length > 0) {
+                searchResult.textContent =
+                    filteredProducts.length +
+                    " produk ditemukan. Pilih produk yang sesuai.";
+            } else {
+                searchResult.textContent =
+                    "Produk tidak ditemukan. Periksa kembali Part Number atau nama produk.";
+            }
+        } else {
+            searchResult.textContent =
+                allOptions.length +
+                " produk tersedia. Ketik atau paste nomor part untuk mencari.";
+        }
+    }
+
+    searchInput.addEventListener("input", searchProducts);
+});
+</script>
+{% endif %}
+
+{% endblock %}

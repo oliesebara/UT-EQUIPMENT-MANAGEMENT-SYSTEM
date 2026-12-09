@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ form_title }} | Monthly KOMTRAX{% endblock %}
+{% block content %}
+<section class="komtrax-page"><div class="komtrax-heading"><div><span class="komtrax-eyebrow">FLEET PERFORMANCE</span><h1>{{ form_title }}</h1><p>Masukkan ringkasan pemakaian unit untuk satu periode bulanan.</p></div><a class="komtrax-secondary" href="{{ url_for('monthly_komtrax') }}">← Kembali</a></div>
+<div class="komtrax-notice"><strong>Data Manual / Simulasi</strong><span>Masukkan data yang telah diverifikasi. Jangan gunakan angka simulasi sebagai laporan operasional resmi.</span></div>
+<form class="komtrax-form" method="post"><div class="komtrax-form-grid">
+<label>Unit Alat Berat <em>*</em><select name="equipment_id" required>{% for u in equipment_options %}<option value="{{ u.id }}" {% if item.get('equipment_id','')|string==u.id|string %}selected{% endif %}>{{ u.unit_code }} — {{ u.unit_name }} ({{ u.brand or '-' }} {{ u.model or '' }})</option>{% endfor %}</select></label>
+<label>Periode Bulan <em>*</em><input type="month" name="report_month" required value="{{ item.get('report_month',current_month) }}"></label>
+<label>Operating Hours (jam) <em>*</em><input type="number" name="operating_hours" min="0" step="0.1" required value="{{ item.get('operating_hours','0') }}"></label>
+<label>Idle Hours (jam) <em>*</em><input type="number" name="idle_hours" min="0" step="0.1" required value="{{ item.get('idle_hours','0') }}"></label>
+<label>Fuel Consumption (liter) <em>*</em><input type="number" name="fuel_consumption" min="0" step="0.1" required value="{{ item.get('fuel_consumption','0') }}"></label>
+<label class="komtrax-wide">Catatan<textarea name="notes" rows="4" placeholder="Catatan kondisi atau sumber pencatatan...">{{ item.get('notes','') }}</textarea></label>
+</div><div class="komtrax-form-actions"><a class="komtrax-secondary" href="{{ url_for('monthly_komtrax') }}">Batal</a><button class="komtrax-primary" type="submit">{{ submit_label }}</button></div></form></section>
+{% endblock %}

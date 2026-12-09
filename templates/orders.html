@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Order Tracking | UT Equipment Monitor{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><span class="eyebrow">TRANSAKSI SUKU CADANG</span><h1>Order Tracking</h1>
+  <p>Pantau pesanan spare part dari pencatatan hingga selesai.</p></div>
+  <a class="primary-btn" href="{{ url_for('order_create') }}">＋ Tambah Order</a>
+</div>
+<div class="order-stats">
+  <div><small>Total Order</small><strong>{{ summary.total }}</strong></div>
+  <div><small>Menunggu</small><strong>{{ summary.pending }}</strong></div>
+  <div><small>Diproses / Dikirim</small><strong>{{ summary.processed }}</strong></div>
+  <div><small>Selesai</small><strong>{{ summary.completed }}</strong></div>
+</div>
+<form class="filter-bar" method="get">
+  <input name="q" value="{{ q }}" placeholder="Cari nomor order, pelanggan, part number...">
+  <select name="status"><option value="">Semua Status</option>
+    {% for s in statuses %}<option value="{{ s }}" {% if status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <button class="primary-btn">Cari</button><a class="secondary-btn app-reset-link" href="{{ url_for('orders') }}" data-app-reset="true">Reset</a>
+</form>
+<div class="table-wrap"><table class="data-table">
+<thead><tr><th>Nomor Order</th><th>Pelanggan</th><th>Spare Part</th><th>Qty</th><th>Tanggal Order</th><th>Estimasi</th><th>Status</th><th>Aksi</th></tr></thead>
+<tbody>
+{% for item in orders %}
+<tr><td><a class="order-number" href="{{ url_for('order_detail',order_id=item.id) }}">{{ item.order_number }}</a></td>
+<td>{{ item.customer_name }}</td><td>{{ item.part_name }}<small class="subline">{{ item.part_number or 'Part number -' }}</small></td>
+<td>{{ item.quantity }}</td><td>{{ item.order_date }}</td><td>{{ item.expected_date or '-' }}</td>
+<td><span class="status-pill {{ item.status|lower|replace(' ','-') }}">{{ item.status }}</span></td>
+<td class="actions"><a href="{{ url_for('order_edit',order_id=item.id) }}">Edit</a>
+<form method="post" action="{{ url_for('order_delete',order_id=item.id) }}" onsubmit="return confirm('Hapus order ini?')"><button class="link-danger">Hapus</button></form></td></tr>
+{% else %}<tr><td colspan="8" class="empty-cell">Belum ada data order. Klik “Tambah Order” untuk mencatat pesanan pertama.</td></tr>{% endfor %}
+</tbody></table></div>
+<p class="data-note">Catatan: data order yang dimasukkan pada aplikasi ini merupakan data internal/simulasi sampai terhubung dengan sistem transaksi resmi.</p>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Notifications | UT Equipment Monitor{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">PUSAT INFORMASI</span><h1>Notifications</h1><p>Peringatan stok spare part dan jadwal maintenance dari data aplikasi.</p></div>
+<form method="post" action="{{ url_for('notification_mark_all_read') }}"><button class="secondary-btn" type="submit">Tandai Semua Dibaca</button></form></div>
+<div class="notification-stats"><div><small>Notifikasi Aktif</small><strong>{{ summary.total }}</strong></div><div><small>Belum Dibaca</small><strong>{{ summary.unread }}</strong></div><div><small>Kritis</small><strong>{{ summary.critical }}</strong></div></div>
+<form class="filter-bar" method="get">
+<select name="category"><option value="all" {% if category=='all' %}selected{% endif %}>Semua Kategori</option><option value="inventory" {% if category=='inventory' %}selected{% endif %}>Inventaris</option><option value="maintenance" {% if category=='maintenance' %}selected{% endif %}>Maintenance</option></select>
+<select name="status"><option value="all" {% if status=='all' %}selected{% endif %}>Semua Status</option><option value="unread" {% if status=='unread' %}selected{% endif %}>Belum Dibaca</option><option value="read" {% if status=='read' %}selected{% endif %}>Sudah Dibaca</option></select>
+<button class="primary-btn">Terapkan</button><a class="secondary-btn app-reset-link" href="{{ url_for('notifications') }}" data-app-reset="true">Reset</a></form>
+<div class="notification-list">
+{% for item in notifications %}
+<article class="notification-card {% if not item.is_read %}unread{% endif %} {% if not item.is_active %}inactive{% endif %}">
+<div class="notification-mark {{ item.severity }}">{{ '▣' if item.category=='inventory' else '⚙' }}</div>
+<div class="notification-body"><div class="notification-title-row"><h3>{{ item.title }}</h3><span class="severity {{ item.severity }}">{{ item.severity|upper }}</span></div>
+<p>{{ item.message }}</p><small>{{ item.created_at }} · {{ 'Inventaris' if item.category=='inventory' else 'Maintenance' }}{% if not item.is_active %} · Tidak aktif{% endif %}</small></div>
+{% if not item.is_read and item.is_active %}<form method="post" action="{{ url_for('notification_mark_read',notification_id=item.id) }}"><button class="secondary-btn" type="submit">Tandai Dibaca</button></form>{% endif %}
+</article>
+{% else %}<div class="empty-notifications"><strong>Tidak ada notifikasi</strong><p>Notifikasi akan muncul ketika stok menipis/habis atau jadwal maintenance mendekat.</p></div>{% endfor %}
+</div>
+<p class="data-note">Notifikasi dibuat otomatis berdasarkan data inventaris dan jadwal yang tersimpan di aplikasi. Pastikan data stok dan jadwal telah diverifikasi.</p>
+{% endblock %}
