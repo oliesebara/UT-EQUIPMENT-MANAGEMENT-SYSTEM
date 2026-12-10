@@ -1,2 +1,122 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menunggu Persetujuan | BARA INDUSTRIES</title><link rel="stylesheet" href="{{ url_for('static',filename='css/auth.css') }}"></head>
-<body class="auth-body"><main class="auth-card"><div class="auth-status-icon">⌛</div><span class="auth-eyebrow">PENDAFTARAN DITERIMA</span><h1>Menunggu Persetujuan</h1><p>Halo {{ user.full_name }}. Pendaftaran dengan <strong>{{ user.email }}</strong> sudah diterima. Admin perlu menyetujui akun sebelum akses BARA INDUSTRIES dibuka.</p><div class="auth-warning">Status akun: <strong>Pending</strong></div><a class="auth-back" href="{{ url_for('logout') }}">Keluar</a></main></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Menunggu Persetujuan | BARA INDUSTRIES</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+    <style>
+        /* Khusus halaman Menunggu Persetujuan */
+        html {
+            min-height: 100%;
+        }
+
+        body.auth-body.pending-body {
+            min-height: 100vh;
+            min-height: 100svh;
+            width: 100%;
+            margin: 0;
+            padding: 32px 16px;
+            display: grid;
+            place-items: center;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+
+        body.auth-body.pending-body .pending-card {
+            display: block;
+            width: min(720px, calc(100vw - 32px)) !important;
+            max-width: 720px !important;
+            min-width: 0;
+            margin: 0 auto !important;
+            padding: clamp(28px, 5vw, 52px) !important;
+            box-sizing: border-box;
+            justify-self: center;
+            align-self: center;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, .98);
+            box-shadow: 0 24px 65px rgba(16, 28, 45, .12);
+        }
+
+        body.auth-body.pending-body .pending-card .auth-status-icon {
+            margin-bottom: 12px;
+            font-size: 28px;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        body.auth-body.pending-body .pending-card .auth-eyebrow {
+            display: block;
+            margin: 0 0 14px;
+            text-align: center;
+        }
+
+        body.auth-body.pending-body .pending-card h1 {
+            margin: 0 0 22px;
+            text-align: center;
+            font-size: clamp(28px, 4vw, 42px);
+            line-height: 1.15;
+            overflow-wrap: anywhere;
+        }
+
+        body.auth-body.pending-body .pending-card p {
+            margin: 0 0 22px;
+            font-size: clamp(15px, 1.8vw, 18px);
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        body.auth-body.pending-body .pending-card .auth-warning {
+            width: 100%;
+            margin: 0 0 22px;
+            padding: 16px 18px;
+            box-sizing: border-box;
+        }
+
+        body.auth-body.pending-body .pending-card .auth-back {
+            display: inline-block;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 600px) {
+            body.auth-body.pending-body {
+                padding: 20px 14px;
+                place-items: center;
+            }
+
+            body.auth-body.pending-body .pending-card {
+                width: 100% !important;
+                max-width: 520px !important;
+                padding: 30px 22px !important;
+                border-radius: 22px;
+            }
+
+            body.auth-body.pending-body .pending-card h1 {
+                font-size: clamp(27px, 7vw, 34px);
+                margin-bottom: 18px;
+            }
+
+            body.auth-body.pending-body .pending-card p {
+                font-size: 16px;
+                line-height: 1.55;
+            }
+        }
+
+        @media (max-width: 360px) {
+            body.auth-body.pending-body .pending-card {
+                padding: 26px 18px !important;
+            }
+        }
+    </style>
+</head>
+<body class="auth-body pending-body">
+    <main class="auth-card pending-card">
+        <div class="auth-status-icon">⌛</div>
+        <span class="auth-eyebrow">PENDAFTARAN DITERIMA</span>
+        <h1>Menunggu Persetujuan</h1>
+        <p>Halo {{ user.full_name }}. Pendaftaran dengan <strong>{{ user.email }}</strong> sudah diterima. Admin perlu menyetujui akun sebelum akses BARA INDUSTRIES dibuka.</p>
+        <div class="auth-warning">Status akun: <strong>Pending</strong></div>
+        <a class="auth-back" href="{{ url_for('logout') }}">Keluar</a>
+    </main>
+</body>
+</html>
