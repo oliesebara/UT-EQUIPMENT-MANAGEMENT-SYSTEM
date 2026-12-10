@@ -105,6 +105,106 @@
         }
     }
 
+
+    /* IKON INDUSTRIAL UT: ilustrasi navy tebal dengan aksen kuning */
+    .stat-icon { display:grid; place-items:center; }
+    .stat-icon svg { width:42px; height:42px; display:block; overflow:visible; }
+    .stat-icon svg .navy { fill:#172b43; stroke:#172b43; }
+    .stat-icon svg .yellow { fill:#ffcf00; stroke:#172b43; }
+    .stat-icon svg .line { fill:none; stroke:#172b43; stroke-width:2.7; stroke-linecap:round; stroke-linejoin:round; }
+    .analytics-card-icon { display:grid; place-items:center; }
+    .analytics-card-icon svg { width:35px; height:35px; display:block; }
+    .analytics-card-icon svg .navy { fill:#172b43; stroke:#172b43; }
+    .analytics-card-icon svg .yellow { fill:#ffcf00; stroke:#172b43; }
+    .analytics-card-icon svg .line { fill:none; stroke:#172b43; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+    .analytics-card-icon.inventory, .analytics-card-icon.promo { background:#fff4c7; color:#172b43; }
+    .analytics-card-icon.ticket, .analytics-card-icon.reminder { background:#f0f3f6; color:#172b43; }
+    .analytics-card-icon.order { background:#edf5ef; color:#172b43; }
+
+    /* STATUS UNIT - DONUT CHART BARA INDUSTRIES */
+    .status-panel .status-content {
+        display: grid;
+        grid-template-columns: minmax(150px, 1fr) minmax(150px, .9fr);
+        align-items: center;
+        gap: 22px;
+        min-height: 300px;
+        padding: 12px 18px 18px;
+    }
+    .status-panel .donut-wrap {
+        position: relative;
+        width: min(100%, 270px);
+        height: 250px;
+        margin: 0 auto;
+    }
+    .status-panel .donut-wrap canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+    }
+    .status-panel .donut-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+    }
+    .status-panel .donut-center strong {
+        color: #172033;
+        font-size: clamp(28px, 3vw, 40px);
+        font-weight: 800;
+        line-height: 1;
+    }
+    .status-panel .donut-center span {
+        margin-top: 6px;
+        color: #778195;
+        font-size: 13px;
+    }
+    .status-panel .legend {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        min-width: 0;
+    }
+    .status-panel .legend > div {
+        display: grid;
+        grid-template-columns: 12px minmax(0,1fr) auto;
+        align-items: center;
+        gap: 10px;
+        color: #465263;
+        font-size: 14px;
+    }
+    .status-panel .legend i {
+        display: block;
+        width: 11px;
+        height: 11px;
+        border-radius: 4px;
+    }
+    .status-panel .legend b {
+        color: #172033;
+        font-size: 15px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+    }
+    .status-panel .green-dot { background: #25a765; }
+    .status-panel .yellow-dot { background: #ffcf00; }
+    .status-panel .red-dot { background: #e6535b; }
+    @media (max-width: 900px) {
+        .status-panel .status-content { min-height: 260px; gap: 12px; padding-inline: 8px; }
+        .status-panel .donut-wrap { height: 220px; }
+    }
+    @media (max-width: 600px) {
+        .status-panel .status-content {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 8px;
+            min-height: 0;
+            padding: 8px 8px 18px;
+        }
+        .status-panel .donut-wrap { width: min(100%, 250px); height: 225px; }
+        .status-panel .legend { width: min(100%, 320px); margin: 0 auto; gap: 13px; }
+    }
+
     /* WELCOME BANNER - BARA INDUSTRIES */
     .welcome-row.welcome-banner {
         position: relative; isolation: isolate; display: grid;
@@ -128,8 +228,6 @@
     .welcome-banner .welcome-copy { position: relative; z-index: 2; min-width: 0; max-width: 100%; }
     .welcome-banner .eyebrow { margin: 0 0 10px; color: #a98500; font-size: 12px; font-weight: 800; letter-spacing: 2.2px; }
     .welcome-banner h1 { max-width: 100%; margin: 0 0 12px; color: #17243a; font-size: clamp(25px,2.5vw,36px); font-weight: 800; line-height: 1.16; letter-spacing: -.9px; overflow-wrap: anywhere; }
-    .welcome-banner h1 .welcome-line { display: block; }
-    .welcome-banner h1 .welcome-name { margin-top: 3px; }
     .welcome-banner .subtitle { max-width: 720px; margin: 0 0 18px; color: #687386; font-size: 14px; line-height: 1.65; }
     .welcome-banner .live-date-chip { display: inline-flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; margin: 0; padding: 9px 13px; border: 1px solid #eceff2; border-radius: 11px; background: rgba(255,255,255,.88); box-shadow: 0 3px 10px rgba(20,35,50,.035); box-sizing: border-box; }
     .welcome-banner .live-date-icon { color: #9b7900; font-size: 17px; }
@@ -143,40 +241,29 @@
         .welcome-truck img { max-height: 205px; }
     }
     @media (max-width: 600px) {
-        .welcome-row.welcome-banner { grid-template-columns: minmax(0,1fr); min-height: 0; gap: 0; padding: 22px 18px 12px; border-radius: 16px; }
-        .welcome-banner .welcome-copy { padding-top: 0; }
-        .welcome-banner .eyebrow { margin-bottom: 10px; font-size: 10px; letter-spacing: 1.8px; }
-        .welcome-banner h1 { margin-bottom: 9px; font-size: clamp(22px,6vw,28px); line-height: 1.2; letter-spacing: -.55px; }
-        .welcome-banner h1 .welcome-name { margin-top: 2px; }
-        .welcome-banner .subtitle { max-width: 100%; margin-bottom: 12px; font-size: 12px; line-height: 1.55; }
-        /* Tanggal dan jam dipindahkan ke pojok kanan atas agar area truk lebih lega. */
-        .welcome-banner .live-date-chip { position: absolute; z-index: 4; top: 13px; right: 12px; width: auto; max-width: 62%; padding: 7px 9px; gap: 6px; margin: 0; border-radius: 10px; }
-        .welcome-banner .live-date-icon { font-size: 13px; }
-        .welcome-banner .live-date-content { gap: 2px; }
-        .welcome-banner .live-date-content strong { font-size: 10px; white-space: nowrap; }
-        .welcome-banner .live-date-content time { font-size: 9px; white-space: nowrap; }
-        .welcome-truck { min-height: 0; height: clamp(185px, 52vw, 225px); margin: 0 -4px -10px; justify-content: flex-end; }
-        .welcome-truck img { width: min(100%, 370px); max-height: 225px; object-position: right bottom; }
+        .welcome-row.welcome-banner { grid-template-columns: minmax(0,1fr); min-height: 0; gap: 0; padding: 18px 16px 12px; border-radius: 16px; }
+        /* Jam menempel di pojok kanan atas, tidak ikut alur teks sambutan. */
+        .welcome-banner .live-date-chip { position:absolute; top:12px; right:12px; left:auto; z-index:5; display:inline-flex; width:auto; max-width:calc(100% - 24px); margin:0; padding:7px 9px; gap:7px; }
+        .welcome-banner .live-date-icon { font-size:14px; }
+        .welcome-banner .live-date-content { min-width:0; }
+        .welcome-banner .live-date-content strong { font-size:10px; line-height:1.25; white-space:nowrap; }
+        .welcome-banner .live-date-content time { font-size:9px; line-height:1.25; }
+        .welcome-banner .welcome-copy { padding-top:58px; }
+        .welcome-banner .eyebrow { margin-bottom:8px; font-size:10px; letter-spacing:1.8px; }
+        .welcome-banner h1 { margin-bottom:9px; font-size:clamp(22px,6vw,28px); line-height:1.2; letter-spacing:-.55px; }
+        .welcome-banner .subtitle { margin-bottom:13px; font-size:12px; line-height:1.55; }
+        .welcome-truck { min-height:0; height:155px; margin:0 -4px -10px; justify-content:flex-end; }
+        .welcome-truck img { width:min(88%,310px); max-height:170px; object-position:right bottom; }
     }
     @media (max-width: 380px) {
-        .welcome-row.welcome-banner { padding: 19px 14px 10px; }
-        .welcome-banner .live-date-chip { top: 10px; right: 9px; max-width: 64%; }
-        .welcome-banner .eyebrow { max-width: 34%; }
-        .welcome-truck { height: 185px; }
-        .welcome-truck img { max-height: 190px; }
+        .welcome-row.welcome-banner { padding:16px 13px 10px; }
+        .welcome-banner .live-date-chip { top:10px; right:10px; max-width:calc(100% - 20px); }
+        .welcome-banner .welcome-copy { padding-top:56px; }
+        .welcome-banner .live-date-content strong { font-size:9px; }
+        .welcome-truck { height:132px; }
+        .welcome-truck img { max-height:145px; }
     }
 
-
-    /* UT-inspired dashboard icon treatment */
-    .stat-card .stat-icon svg { width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-    .stat-card .stat-icon { display:grid; place-items:center; border:1px solid rgba(185,151,0,.16); }
-    .stat-card.yellow .stat-icon { background:#fff4bf; color:#806400; }
-    .stat-card.green .stat-icon { background:#e5f6eb; color:#16834d; }
-    .stat-card.blue .stat-icon { background:#e8f1fb; color:#2869a8; }
-    .stat-card.red .stat-icon { background:#fdebed; color:#c8444b; }
-    .analytics-card-icon, .quick-grid a > span { border:1px solid rgba(185,151,0,.13); }
-    .quick-grid a > span { display:grid; place-items:center; width:38px; height:38px; border-radius:10px;
-        background:#fff5c9; color:#806400; font-size:20px; }
 </style>
 
 <!-- DATA DASHBOARD UNTUK JAVASCRIPT -->
@@ -191,10 +278,7 @@
 <div class="welcome-row welcome-banner">
     <div class="welcome-copy">
         <p class="eyebrow">OVERVIEW</p>
-        <h1>
-            <span class="welcome-line">Selamat Datang,</span>
-            <span class="welcome-line welcome-name">{{ current_user["full_name"] if current_user else "Pengguna" }}</span>
-        </h1>
+        <h1>Selamat Datang, {{ current_user["full_name"] if current_user else "Pengguna" }}</h1>
         <p class="subtitle">
             Pantau performa alat berat, transaksi suku cadang,
             perawatan, dan layanan UT CONNECT dalam satu dashboard.
@@ -223,7 +307,7 @@
 <section class="stat-grid">
 
     <article class="stat-card yellow">
-        <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6.5 17.5 3.5a5 5 0 0 1-6.7 6.7l-7.3 7.3a2.1 2.1 0 0 0 3 3l7.3-7.3a5 5 0 0 1 6.7-6.7l-3 3-3-3Z"/></svg></div>
+        <div class="stat-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="yellow" d="M8 26h18l4-13h8l2 4-4 3-3-2-3 12H8z"/><path class="line" d="M8 26h18l4-13h8l2 4-4 3-3-2-3 12H8z"/><path class="navy" d="M8 30h27l5 5H7z"/><path class="line" d="M8 30h27l5 5H7zM14 35a4 4 0 1 0 8 0m9 0a4 4 0 1 0 8 0"/><path class="yellow" d="m38 18 6 4-4 5-5-2z"/></svg></div>
         <div>
             <p>Total Unit</p>
             <h2>{{ summary.total_units }}</h2>
@@ -232,7 +316,7 @@
     </article>
 
     <article class="stat-card green">
-        <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 5 11 7-11 7V5Z"/></svg></div>
+        <div class="stat-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="yellow" d="M12 15h20l4 8H14z"/><path class="line" d="M12 15h20l4 8H14z"/><path class="navy" d="M10 25h27v7H10z"/><path class="line" d="M10 25h27v7H10zM15 32a5 5 0 1 0 10 0m5 0a5 5 0 1 0 10 0"/><path class="yellow" d="M36 20h7v12h-7z"/><path class="line" d="M36 20h7v12h-7z"/></svg></div>
         <div>
             <p>Unit Beroperasi</p>
             <h2>{{ summary.operating }}</h2>
@@ -244,7 +328,7 @@
     </article>
 
     <article class="stat-card blue">
-        <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4l-4.8 4.8a2 2 0 0 0 2.8 2.8l4.8-4.8a5 5 0 0 0 6.4-6.4l-3 3-3-3 3.2-2.8Z"/></svg></div>
+        <div class="stat-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="yellow" d="M30 7a11 11 0 0 0-12 14L7 32a5 5 0 0 0 7 7l11-11A11 11 0 0 0 39 16l-7 7-7-7z"/><path class="line" d="M30 7a11 11 0 0 0-12 14L7 32a5 5 0 0 0 7 7l11-11A11 11 0 0 0 39 16l-7 7-7-7z"/><circle class="yellow" cx="11" cy="35" r="2"/></svg></div>
         <div>
             <p>Dalam Perawatan</p>
             <h2>{{ summary.maintenance }}</h2>
@@ -256,7 +340,7 @@
     </article>
 
     <article class="stat-card red">
-        <div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></div>
+        <div class="stat-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="yellow" d="M24 5 45 41H3z"/><path class="line" d="M24 5 45 41H3zM24 17v12"/><circle class="navy" cx="24" cy="35" r="2"/></svg></div>
         <div>
             <p>Tidak Aktif</p>
             <h2>{{ summary.inactive }}</h2>
@@ -284,7 +368,7 @@
     <div class="analytics-cards">
 
         <a class="analytics-card" href="{{ url_for('spare_parts') }}">
-            <span class="analytics-card-icon inventory">▣</span>
+            <span class="analytics-card-icon inventory"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="yellow" d="M5 20 15 14l10 6v15l-10 6-10-6zM23 20l10-6 10 6v15l-10 6-10-6zM14 7l10-5 10 5-9 6z"/><path class="line" d="M5 20 15 14l10 6v15l-10 6-10-6zM23 20l10-6 10 6v15l-10 6-10-6zM14 7l10-5 10 5-9 6zM15 14v8m18-8v8"/></svg></span>
             <span class="analytics-card-label">Spare Parts Inventory</span>
             <strong>{{ analytics.spare.total }}</strong>
             <small>
@@ -294,7 +378,7 @@
         </a>
 
         <a class="analytics-card" href="{{ url_for('tickets') }}">
-            <span class="analytics-card-icon ticket">◉</span>
+            <span class="analytics-card-icon ticket"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="yellow" d="M7 10h34v8a5 5 0 0 0 0 10v8H7v-8a5 5 0 0 0 0-10z"/><path class="line" d="M7 10h34v8a5 5 0 0 0 0 10v8H7v-8a5 5 0 0 0 0-10zM15 18h17M15 24h12M15 30h9"/><circle class="yellow" cx="35" cy="34" r="9"/><path class="line" d="m31 34 3 3 6-7"/></svg></span>
             <span class="analytics-card-label">My Ticket</span>
             <strong>{{ analytics.tickets.total }}</strong>
             <small>
@@ -304,7 +388,7 @@
         </a>
 
         <a class="analytics-card" href="{{ url_for('orders') }}">
-            <span class="analytics-card-icon order">▤</span>
+            <span class="analytics-card-icon order"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="yellow" d="m8 14 16-8 16 8-16 9z"/><path class="line" d="m8 14 16-8 16 8-16 9zM8 14v19l16 9 16-9V14M24 23v19M16 10l16 9"/><path class="yellow" d="M37 34a6 6 0 1 1-12 0 6 6 0 0 1 12 0z"/><path class="line" d="M31 31v3l2 1"/></svg></span>
             <span class="analytics-card-label">Order Tracking</span>
             <strong>{{ analytics.orders.total }}</strong>
             <small>
@@ -314,7 +398,7 @@
         </a>
 
         <a class="analytics-card" href="{{ url_for('promotions') }}">
-            <span class="analytics-card-icon promo">◇</span>
+            <span class="analytics-card-icon promo"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="yellow" d="m6 22 23-16 13 13-16 23L6 22z"/><path class="line" d="m6 22 23-16 13 13-16 23L6 22z"/><circle class="navy" cx="31" cy="16" r="2.5"/><path class="line" d="m17 29 11-8"/><circle class="yellow" cx="17" cy="29" r="2.5"/><circle class="yellow" cx="28" cy="21" r="2.5"/></svg></span>
             <span class="analytics-card-label">Promotion Program</span>
             <strong>{{ analytics.promotions.active }}</strong>
             <small>
@@ -323,7 +407,7 @@
         </a>
 
         <a class="analytics-card" href="{{ url_for('service_reminder') }}">
-            <span class="analytics-card-icon reminder">◷</span>
+            <span class="analytics-card-icon reminder"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="yellow" x="7" y="9" width="34" height="32" rx="3"/><path class="line" d="M7 17h34M15 5v9m18-9v9"/><path class="navy" d="m17 31 6-7 4 3 7-8"/><path class="line" d="m17 31 6-7 4 3 7-8"/><circle class="yellow" cx="34" cy="34" r="7"/><path class="line" d="m31 34 2 2 4-5"/></svg></span>
             <span class="analytics-card-label">Service Reminder</span>
             <strong>
                 {{ analytics.reminders.overdue + analytics.reminders.today + analytics.reminders.soon }}
