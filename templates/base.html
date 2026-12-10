@@ -117,15 +117,30 @@
             color: #9299a1;
         }
 
-        /* FOTO PROFIL */
-        .topbar .topbar-right .profile {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        /* FOTO PROFIL
+           Struktur HTML sebenarnya:
+           .profile-area > .profile-trigger > img.auth-avatar
+        */
+        .topbar .topbar-right .profile-area {
+            position: relative;
+            flex: 0 0 auto;
             min-width: 0;
         }
 
-        .topbar .topbar-right .profile img.auth-avatar {
+        .topbar .topbar-right .profile-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Selector disesuaikan dengan struktur HTML aktual agar foto
+           tidak mengikuti ukuran global img dari style.css. */
+        .topbar .topbar-right .profile-area .profile-trigger > img.auth-avatar {
+            display: block !important;
             width: 40px !important;
             height: 40px !important;
             min-width: 40px !important;
@@ -133,16 +148,34 @@
             max-width: 40px !important;
             max-height: 40px !important;
             flex: 0 0 40px !important;
-            display: block !important;
             object-fit: cover !important;
             object-position: center !important;
             border-radius: 50% !important;
             overflow: hidden;
         }
 
-        .topbar .topbar-right .profile > span,
-        .topbar .topbar-right .profile > small {
+        .topbar .topbar-right .profile-area .profile-trigger > .avatar {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            flex: 0 0 40px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .topbar .topbar-right .profile-trigger .profile-name,
+        .topbar .topbar-right .profile-trigger .profile-role {
+            min-width: 0;
             line-height: 1.3;
+            white-space: nowrap;
+        }
+
+        .topbar .topbar-right .profile-trigger .profile-name {
+            max-width: 220px;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         /* PROFILE DROPDOWN */
@@ -294,6 +327,22 @@
         @media(max-width: 600px) {
             .profile-dropdown {
                 right: -5px;
+            }
+
+            .topbar .topbar-right .profile-area .profile-trigger {
+                gap: 6px;
+                padding: 4px;
+            }
+
+            .topbar .topbar-right .profile-area .profile-trigger > img.auth-avatar,
+            .topbar .topbar-right .profile-area .profile-trigger > .avatar {
+                width: 36px !important;
+                height: 36px !important;
+                min-width: 36px !important;
+                min-height: 36px !important;
+                max-width: 36px !important;
+                max-height: 36px !important;
+                flex-basis: 36px !important;
             }
 
             .profile-trigger .profile-name,
