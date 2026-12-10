@@ -30,7 +30,31 @@
             gap: 0;
             color: #202b36;
             font-family: Arial, sans-serif;
-            margin-left: -40px !important;
+            margin-left: 0 !important;
+            min-width: 0;
+            flex: 0 1 auto;
+        }
+
+        /* Pastikan tombol hamburger dan brand tidak saling menimpa */
+        .topbar .menu-toggle {
+            position: relative;
+            z-index: 2;
+            flex: 0 0 38px;
+            width: 38px;
+            min-width: 38px;
+            margin: 0 4px 0 0;
+        }
+
+        .topbar .topbar-title {
+            position: relative;
+            z-index: 1;
+            flex: 0 1 auto;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .topbar .topbar-title .brand-text {
+            min-width: 0;
         }
 
         .topbar-title .brand-mark {
@@ -67,6 +91,20 @@
 
         .topbar-title .brand-text strong span {
             font-weight: 500;
+        }
+
+        @media (max-width: 720px) {
+            .topbar .menu-toggle {
+                flex: 0 0 34px;
+                width: 34px;
+                min-width: 34px;
+                margin-right: 2px;
+            }
+
+            .topbar .topbar-title {
+                margin-left: 0 !important;
+                flex: 1 1 auto;
+            }
         }
 
         .topbar-title .brand-text small {
@@ -387,7 +425,6 @@
                 Maintenance Management
             </a>
 
-            {% if current_user and current_user["role"] == "Admin" and current_user["status"] == "Approved" %}
             <a
                 class="nav-item {% if request.endpoint == 'reset_data' %}active{% endif %}"
                 href="{{ url_for('reset_data') }}"
@@ -395,7 +432,6 @@
                 <span>⟲</span>
                 Reset Data
             </a>
-            {% endif %}
 
         </nav>
 
