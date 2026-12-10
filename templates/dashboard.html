@@ -104,6 +104,59 @@
             font-size: 13px;
         }
     }
+
+    /* WELCOME BANNER - BARA INDUSTRIES */
+    .welcome-row.welcome-banner {
+        position: relative; isolation: isolate; display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(250px, 36%);
+        align-items: center; gap: 12px; min-height: 255px;
+        margin: 0 0 22px; padding: 30px 30px 26px; overflow: hidden;
+        border: 1px solid #edf0f3; border-radius: 20px;
+        background: radial-gradient(ellipse at 78% 105%, rgba(255,207,0,.17), transparent 42%), linear-gradient(112deg,#fff 0%,#fff 62%,#fffdf4 100%);
+        box-shadow: 0 8px 26px rgba(24,39,56,.055); box-sizing: border-box;
+    }
+    .welcome-banner::before {
+        content: ""; position: absolute; z-index: -1; right: -72px; top: -118px;
+        width: 290px; height: 290px; border: 34px solid rgba(255,207,0,.13);
+        border-radius: 50%; pointer-events: none;
+    }
+    .welcome-banner::after {
+        content: ""; position: absolute; z-index: -1; left: 0; bottom: 0;
+        width: 34%; height: 7px; border-radius: 0 100% 0 0;
+        background: #ffcf00; pointer-events: none;
+    }
+    .welcome-banner .welcome-copy { position: relative; z-index: 2; min-width: 0; max-width: 100%; }
+    .welcome-banner .eyebrow { margin: 0 0 10px; color: #a98500; font-size: 12px; font-weight: 800; letter-spacing: 2.2px; }
+    .welcome-banner h1 { max-width: 100%; margin: 0 0 12px; color: #17243a; font-size: clamp(25px,2.5vw,36px); font-weight: 800; line-height: 1.16; letter-spacing: -.9px; overflow-wrap: anywhere; }
+    .welcome-banner .subtitle { max-width: 720px; margin: 0 0 18px; color: #687386; font-size: 14px; line-height: 1.65; }
+    .welcome-banner .live-date-chip { display: inline-flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; margin: 0; padding: 9px 13px; border: 1px solid #eceff2; border-radius: 11px; background: rgba(255,255,255,.88); box-shadow: 0 3px 10px rgba(20,35,50,.035); box-sizing: border-box; }
+    .welcome-banner .live-date-icon { color: #9b7900; font-size: 17px; }
+    .welcome-banner .live-date-content strong { color: #253247; font-size: 12px; line-height: 1.35; }
+    .welcome-banner .live-date-content time { display: block; color: #7b8794; font-size: 11px; line-height: 1.35; }
+    .welcome-truck { position: relative; z-index: 1; align-self: stretch; display: flex; align-items: flex-end; justify-content: center; min-width: 0; min-height: 190px; margin: -8px -10px -20px 0; pointer-events: none; }
+    .welcome-truck img { display: block; width: 100%; max-width: 390px; max-height: 245px; height: auto; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 12px 10px rgba(17,27,39,.17)); }
+    @media (max-width: 900px) {
+        .welcome-row.welcome-banner { grid-template-columns: minmax(0,1fr) minmax(190px,32%); min-height: 225px; padding: 24px 22px 22px; }
+        .welcome-banner h1 { font-size: clamp(23px,3vw,30px); }
+        .welcome-truck img { max-height: 205px; }
+    }
+    @media (max-width: 600px) {
+        .welcome-row.welcome-banner { grid-template-columns: minmax(0,1fr); min-height: 0; gap: 0; padding: 22px 18px 12px; border-radius: 16px; }
+        .welcome-banner .eyebrow { margin-bottom: 8px; font-size: 10px; letter-spacing: 1.8px; }
+        .welcome-banner h1 { margin-bottom: 9px; font-size: clamp(22px,6vw,28px); line-height: 1.2; letter-spacing: -.55px; }
+        .welcome-banner .subtitle { margin-bottom: 13px; font-size: 12px; line-height: 1.55; }
+        .welcome-banner .live-date-chip { padding: 8px 10px; }
+        .welcome-banner .live-date-content strong { font-size: 11px; }
+        .welcome-banner .live-date-content time { font-size: 10px; }
+        .welcome-truck { min-height: 0; height: 155px; margin: 0 -4px -10px; justify-content: flex-end; }
+        .welcome-truck img { width: min(88%,310px); max-height: 170px; object-position: right bottom; }
+    }
+    @media (max-width: 380px) {
+        .welcome-row.welcome-banner { padding: 19px 14px 10px; }
+        .welcome-truck { height: 132px; }
+        .welcome-truck img { max-height: 145px; }
+    }
+
 </style>
 
 <!-- DATA DASHBOARD UNTUK JAVASCRIPT -->
@@ -114,28 +167,25 @@
      hidden>
 </div>
 
-<!-- WELCOME -->
-<div class="welcome-row">
-    <div>
+<!-- WELCOME BANNER -->
+<div class="welcome-row welcome-banner">
+    <div class="welcome-copy">
         <p class="eyebrow">OVERVIEW</p>
-
-        <h1>
-            Selamat Datang, {{ current_user["full_name"] if current_user else "Pengguna" }}
-            <span class="wave">👋</span>
-        </h1>
-
+        <h1>Selamat Datang, {{ current_user["full_name"] if current_user else "Pengguna" }}</h1>
         <p class="subtitle">
             Pantau performa alat berat, transaksi suku cadang,
             perawatan, dan layanan UT CONNECT dalam satu dashboard.
         </p>
+        <div class="date-chip live-date-chip" aria-label="Tanggal dan waktu saat ini">
+            <span class="live-date-icon" aria-hidden="true">▦</span>
+            <span class="live-date-content">
+                <strong id="live-date">Memuat tanggal...</strong>
+                <time id="live-time" aria-live="off">Memuat waktu...</time>
+            </span>
+        </div>
     </div>
-
-    <div class="date-chip live-date-chip" aria-label="Tanggal dan waktu saat ini">
-        <span class="live-date-icon" aria-hidden="true">▦</span>
-        <span class="live-date-content">
-            <strong id="live-date">Memuat tanggal...</strong>
-            <time id="live-time" aria-live="off">Memuat waktu...</time>
-        </span>
+    <div class="welcome-truck" aria-hidden="true">
+        <img src="{{ url_for('static', filename='img/scania-tractor-head.png') }}" alt="" fetchpriority="high">
     </div>
 </div>
 
