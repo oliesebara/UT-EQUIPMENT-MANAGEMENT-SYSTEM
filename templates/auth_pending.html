@@ -1,122 +1,276 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Menunggu Persetujuan | BARA INDUSTRIES</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/auth.css') }}">
+
     <style>
-        /* Khusus halaman Menunggu Persetujuan */
-        html {
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
             min-height: 100%;
         }
 
-        body.auth-body.pending-body {
+        .pending-body {
             min-height: 100vh;
             min-height: 100svh;
-            width: 100%;
-            margin: 0;
-            padding: 32px 16px;
-            display: grid;
-            place-items: center;
-            box-sizing: border-box;
-            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
         }
 
-        body.auth-body.pending-body .pending-card {
-            display: block;
-            width: min(720px, calc(100vw - 32px)) !important;
-            max-width: 720px !important;
-            min-width: 0;
-            margin: 0 auto !important;
-            padding: clamp(28px, 5vw, 52px) !important;
-            box-sizing: border-box;
-            justify-self: center;
-            align-self: center;
+        .pending-topbar {
+            position: relative;
+            z-index: 2;
+            min-height: 82px;
+            padding: 22px clamp(20px, 5vw, 72px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .pending-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .pending-brand strong {
+            color: #101010;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -.6px;
+        }
+
+        .pending-brand strong span {
+            font-weight: 500;
+        }
+
+        .pending-brand small {
+            color: #4c4c4c;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+        }
+
+        .pending-layout {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            min-height: calc(100vh - 82px);
+            min-height: calc(100svh - 82px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 20px 55px;
+        }
+
+        .pending-card {
+            width: min(100%, 620px);
+            padding: clamp(30px, 5vw, 48px);
+            background: rgba(255,255,255,.97);
+            border: 1px solid rgba(255,255,255,.85);
             border-radius: 24px;
-            background: rgba(255, 255, 255, .98);
-            box-shadow: 0 24px 65px rgba(16, 28, 45, .12);
+            box-shadow: 0 24px 65px rgba(16,28,45,.18);
+            backdrop-filter: blur(8px);
         }
 
-        body.auth-body.pending-body .pending-card .auth-status-icon {
+        .pending-status-mark {
+            width: 54px;
+            height: 54px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: #fff6d6;
+            color: #a17b00;
+            font-size: 25px;
+        }
+
+        .pending-card .auth-eyebrow {
+            text-align: center;
             margin-bottom: 12px;
-            font-size: 28px;
-            line-height: 1.2;
-            text-align: center;
         }
 
-        body.auth-body.pending-body .pending-card .auth-eyebrow {
-            display: block;
-            margin: 0 0 14px;
+        .pending-card h1 {
+            margin: 0 0 20px;
+            color: #172033;
             text-align: center;
-        }
-
-        body.auth-body.pending-body .pending-card h1 {
-            margin: 0 0 22px;
-            text-align: center;
-            font-size: clamp(28px, 4vw, 42px);
+            font-size: clamp(30px, 4vw, 42px);
             line-height: 1.15;
+            letter-spacing: -1.2px;
+        }
+
+        .pending-description {
+            margin: 0 0 25px;
+            color: #687386;
+            font-size: 16px;
+            line-height: 1.7;
             overflow-wrap: anywhere;
         }
 
-        body.auth-body.pending-body .pending-card p {
-            margin: 0 0 22px;
-            font-size: clamp(15px, 1.8vw, 18px);
+        .pending-description strong {
+            color: #172033;
+            font-weight: 700;
+        }
+
+        .pending-status-box {
+            padding: 17px 19px;
+            margin-bottom: 24px;
+            border: 1px solid #f0df9e;
+            border-radius: 13px;
+            background: #fff8df;
+            color: #795b00;
+            font-size: 14px;
             line-height: 1.6;
-            overflow-wrap: anywhere;
         }
 
-        body.auth-body.pending-body .pending-card .auth-warning {
+        .pending-status-box span {
+            display: block;
+            margin-top: 3px;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .pending-logout {
             width: 100%;
-            margin: 0 0 22px;
-            padding: 16px 18px;
-            box-sizing: border-box;
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 20px;
+            border: 1px solid #e8b900;
+            border-radius: 13px;
+            background: #ffcf00;
+            color: #172033;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 800;
+            transition: .2s ease;
         }
 
-        body.auth-body.pending-body .pending-card .auth-back {
-            display: inline-block;
-            margin-top: 2px;
+        .pending-logout:hover {
+            background: #f2c300;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(177,138,0,.16);
+        }
+
+        .pending-note {
+            margin: 19px 0 0;
+            color: #9299a3;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.6;
         }
 
         @media (max-width: 600px) {
-            body.auth-body.pending-body {
-                padding: 20px 14px;
-                place-items: center;
+            .pending-topbar {
+                min-height: 70px;
+                padding: 18px 20px;
             }
 
-            body.auth-body.pending-body .pending-card {
-                width: 100% !important;
-                max-width: 520px !important;
-                padding: 30px 22px !important;
-                border-radius: 22px;
+            .pending-brand strong {
+                font-size: 19px;
             }
 
-            body.auth-body.pending-body .pending-card h1 {
-                font-size: clamp(27px, 7vw, 34px);
-                margin-bottom: 18px;
+            .pending-brand small {
+                font-size: 8px;
+                letter-spacing: 1.4px;
             }
 
-            body.auth-body.pending-body .pending-card p {
-                font-size: 16px;
-                line-height: 1.55;
+            .pending-layout {
+                min-height: calc(100svh - 70px);
+                padding: 18px 15px 30px;
+            }
+
+            .pending-card {
+                width: 100%;
+                max-width: 520px;
+                padding: 30px 23px;
+                border-radius: 21px;
+            }
+
+            .pending-card h1 {
+                font-size: clamp(28px, 8vw, 34px);
+            }
+
+            .pending-description {
+                font-size: 15px;
+                line-height: 1.65;
+            }
+
+            .pending-status-box {
+                padding: 15px;
+            }
+
+            .pending-logout {
+                min-height: 52px;
             }
         }
 
         @media (max-width: 360px) {
-            body.auth-body.pending-body .pending-card {
-                padding: 26px 18px !important;
+            .pending-card {
+                padding: 26px 18px;
             }
         }
     </style>
 </head>
+
 <body class="auth-body pending-body">
-    <main class="auth-card pending-card">
-        <div class="auth-status-icon">⌛</div>
-        <span class="auth-eyebrow">PENDAFTARAN DITERIMA</span>
-        <h1>Menunggu Persetujuan</h1>
-        <p>Halo {{ user.full_name }}. Pendaftaran dengan <strong>{{ user.email }}</strong> sudah diterima. Admin perlu menyetujui akun sebelum akses BARA INDUSTRIES dibuka.</p>
-        <div class="auth-warning">Status akun: <strong>Pending</strong></div>
-        <a class="auth-back" href="{{ url_for('logout') }}">Keluar</a>
+
+    <div class="auth-scene" aria-hidden="true"></div>
+
+    <header class="pending-topbar">
+        <div class="pending-brand">
+            <strong>BARA <span>INDUSTRIES</span></strong>
+            <small>EQUIPMENT MANAGEMENT SYSTEM</small>
+        </div>
+    </header>
+
+    <main class="pending-layout">
+        <section class="auth-card pending-card">
+
+            <div class="pending-status-mark" aria-hidden="true">
+                ⌛
+            </div>
+
+            <span class="auth-eyebrow">
+                PENDAFTARAN DITERIMA
+            </span>
+
+            <h1>Menunggu Persetujuan</h1>
+
+            <p class="pending-description">
+                Halo {{ user.full_name }}. Pendaftaran dengan
+                <strong>{{ user.email }}</strong>
+                sudah diterima. Admin perlu menyetujui akun sebelum
+                akses BARA INDUSTRIES dibuka.
+            </p>
+
+            <div class="pending-status-box">
+                Status akun:
+                <span>Pending</span>
+            </div>
+
+            <a class="pending-logout"
+               href="{{ url_for('logout') }}">
+                Keluar dari Akun
+            </a>
+
+            <p class="pending-note">
+                Akses sistem akan tersedia setelah akun disetujui
+                oleh Administrator.
+            </p>
+
+        </section>
     </main>
+
 </body>
 </html>
