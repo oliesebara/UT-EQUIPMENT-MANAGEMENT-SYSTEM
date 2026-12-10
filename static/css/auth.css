@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -7,9 +8,13 @@
     --muted: #687386;
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
-html, body { min-height: 100%; }
+html, body {
+    min-height: 100%;
+}
 
 .auth-body {
     margin: 0;
@@ -22,18 +27,26 @@ html, body { min-height: 100%; }
     position: relative;
 }
 
+/* BACKGROUND */
 .auth-scene {
     position: fixed;
     inset: 0;
     z-index: 0;
     background-image:
-        linear-gradient(90deg, rgba(255, 207, 0, .96) 0%, rgba(255, 207, 0, .86) 31%, rgba(255, 207, 0, .10) 52%, rgba(9, 18, 31, .03) 100%),
+        linear-gradient(
+            90deg,
+            rgba(255, 207, 0, .96) 0%,
+            rgba(255, 207, 0, .86) 31%,
+            rgba(255, 207, 0, .10) 52%,
+            rgba(9, 18, 31, .03) 100%
+        ),
         url("../img/auth-mining-bg.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 }
 
+/* TOPBAR */
 .auth-topbar {
     position: relative;
     z-index: 1;
@@ -45,17 +58,50 @@ html, body { min-height: 100%; }
     gap: 24px;
 }
 
-.auth-top-brand { display: flex; flex-direction: column; gap: 4px; }
-.auth-brand-name { color: #101010; font-size: 23px; font-weight: 800; letter-spacing: -.7px; }
-.auth-brand-name span { font-weight: 500; }
-.auth-brand-subtitle { color: #4c4c4c; font-size: 10px; font-weight: 700; letter-spacing: 2px; }
-.auth-tagline { color: #101010; font-size: 20px; font-weight: 700; font-style: italic; }
-.auth-tagline strong {
-    display: inline-flex; width: 43px; height: 43px; border-radius: 50%;
-    background: var(--ut-yellow); align-items: center; justify-content: center;
-    font-style: normal; margin-left: 3px;
+.auth-top-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
+.auth-brand-name {
+    color: #101010;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+}
+
+.auth-brand-name span {
+    font-weight: 500;
+}
+
+.auth-brand-subtitle {
+    color: #4c4c4c;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.auth-tagline {
+    color: #101010;
+    font-size: 20px;
+    font-weight: 700;
+    font-style: italic;
+}
+
+.auth-tagline strong {
+    display: inline-flex;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: var(--ut-yellow);
+    align-items: center;
+    justify-content: center;
+    font-style: normal;
+    margin-left: 3px;
+}
+
+/* LAYOUT */
 .auth-layout {
     position: relative;
     z-index: 1;
@@ -66,6 +112,7 @@ html, body { min-height: 100%; }
     padding: 24px clamp(28px, 7.5vw, 124px) 56px;
 }
 
+/* LOGIN CARD */
 .auth-card {
     width: min(100%, 620px);
     padding: 42px 44px 36px;
@@ -76,6 +123,7 @@ html, body { min-height: 100%; }
     backdrop-filter: blur(8px);
 }
 
+/* LOGO */
 .auth-logo {
     min-height: 100px;
     display: flex;
@@ -83,29 +131,48 @@ html, body { min-height: 100%; }
     justify-content: center;
     margin-bottom: 24px;
 }
-.auth-logo img { display: block; width: min(100%, 350px); max-height: 100px; object-fit: contain; }
 
+.auth-logo img {
+    display: block;
+    width: min(100%, 350px);
+    max-height: 100px;
+    object-fit: contain;
+}
+
+/* EYEBROW */
 .auth-eyebrow {
     display: block;
+    width: 100%;
     color: var(--ut-gold);
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 2px;
     margin-bottom: 10px;
+    text-align: center;
 }
+
+/* JUDUL SELAMAT DATANG */
 .auth-card h1 {
+    display: block;
+    width: 100%;
     margin: 0 0 18px;
     color: #172033;
     font-size: clamp(30px, 3vw, 42px);
+    font-weight: 800;
     line-height: 1.15;
     letter-spacing: -1.2px;
+    text-align: center;
 }
+
+/* DESKRIPSI */
 .auth-description {
     color: var(--muted);
     font-size: 15px;
     line-height: 1.65;
     margin: -2px 0 22px;
 }
+
+/* GOOGLE LOGIN BUTTON */
 .google-button {
     min-height: 72px;
     width: 100%;
@@ -125,14 +192,26 @@ html, body { min-height: 100%; }
     box-shadow: 0 5px 15px rgba(177,138,0,.06);
     transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
 }
+
 .google-button:hover {
     transform: translateY(-2px);
     background: #fffdf5;
     box-shadow: 0 10px 24px rgba(177,138,0,.15);
 }
-.google-icon { width: 27px; height: 27px; display: inline-flex; flex: 0 0 27px; }
-.google-icon svg { width: 100%; height: 100%; }
 
+.google-icon {
+    width: 27px;
+    height: 27px;
+    display: inline-flex;
+    flex: 0 0 27px;
+}
+
+.google-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* FOOTER */
 .auth-foot {
     margin-top: 28px;
     color: #687386;
@@ -140,54 +219,147 @@ html, body { min-height: 100%; }
     font-size: 14px;
     line-height: 1.7;
 }
+
 .auth-foot a {
     color: #9a7400;
     font-weight: 800;
     text-decoration: none;
 }
-.auth-foot a:hover { text-decoration: underline; }
 
-.auth-flash, .auth-warning {
+.auth-foot a:hover {
+    text-decoration: underline;
+}
+
+/* NOTIFICATION */
+.auth-flash,
+.auth-warning {
     margin: 16px 0;
     padding: 13px 15px;
     border-radius: 11px;
     font-size: 14px;
     line-height: 1.5;
 }
-.auth-flash.success { color: #17623b; background: #eaf7ef; }
-.auth-flash.error, .auth-flash.danger { color: #9b2525; background: #fff0f0; }
-.auth-flash.warning, .auth-warning { color: #795b00; background: #fff8df; border: 1px solid #f1df9c; }
-.auth-warning { display: flex; flex-direction: column; gap: 5px; }
 
+.auth-flash.success {
+    color: #17623b;
+    background: #eaf7ef;
+}
+
+.auth-flash.error,
+.auth-flash.danger {
+    color: #9b2525;
+    background: #fff0f0;
+}
+
+.auth-flash.warning,
+.auth-warning {
+    color: #795b00;
+    background: #fff8df;
+    border: 1px solid #f1df9c;
+}
+
+.auth-warning {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* TABLET DAN HP */
 @media (max-width: 760px) {
+
     .auth-scene {
         background-image:
-            linear-gradient(180deg, rgba(255,207,0,.82) 0%, rgba(255,207,0,.58) 32%, rgba(16,27,42,.30) 100%),
+            linear-gradient(
+                180deg,
+                rgba(255,207,0,.82) 0%,
+                rgba(255,207,0,.58) 32%,
+                rgba(16,27,42,.30) 100%
+            ),
             url("../img/auth-mining-bg.png");
         background-position: 58% center;
     }
-    .auth-topbar { min-height: 72px; padding: 18px 20px; }
-    .auth-brand-name { font-size: 18px; }
-    .auth-brand-subtitle { font-size: 8px; letter-spacing: 1.35px; }
-    .auth-tagline { font-size: 13px; }
-    .auth-tagline strong { width: 31px; height: 31px; }
+
+    .auth-topbar {
+        min-height: 72px;
+        padding: 18px 20px;
+    }
+
+    .auth-brand-name {
+        font-size: 18px;
+    }
+
+    .auth-brand-subtitle {
+        font-size: 8px;
+        letter-spacing: 1.35px;
+    }
+
+    .auth-tagline {
+        font-size: 13px;
+    }
+
+    .auth-tagline strong {
+        width: 31px;
+        height: 31px;
+    }
+
     .auth-layout {
         min-height: calc(100svh - 72px);
         padding: 22px 16px 32px;
         justify-content: center;
         align-items: center;
     }
-    .auth-card { width: min(100%, 520px); padding: 30px 24px 26px; border-radius: 20px; }
-    .auth-logo { min-height: 76px; margin-bottom: 20px; }
-    .auth-logo img { max-height: 76px; width: min(100%, 290px); }
-    .auth-eyebrow { font-size: 11px; letter-spacing: 1.6px; }
-    .auth-card h1 { font-size: 30px; }
-    .google-button { min-height: 62px; font-size: 15px; border-radius: 12px; }
-    .auth-foot { font-size: 13px; margin-top: 22px; }
+
+    .auth-card {
+        width: min(100%, 520px);
+        padding: 30px 24px 26px;
+        border-radius: 20px;
+    }
+
+    .auth-logo {
+        min-height: 76px;
+        margin-bottom: 20px;
+    }
+
+    .auth-logo img {
+        max-height: 76px;
+        width: min(100%, 290px);
+    }
+
+    .auth-eyebrow {
+        font-size: 11px;
+        letter-spacing: 1.6px;
+        text-align: center;
+    }
+
+    .auth-card h1 {
+        font-size: 30px;
+        text-align: center;
+    }
+
+    .google-button {
+        min-height: 62px;
+        font-size: 15px;
+        border-radius: 12px;
+    }
+
+    .auth-foot {
+        font-size: 13px;
+        margin-top: 22px;
+    }
 }
 
+/* HP KECIL */
 @media (max-width: 380px) {
-    .auth-card { padding: 26px 18px 22px; }
-    .auth-card h1 { font-size: 27px; }
-    .auth-tagline { display: none; }
+
+    .auth-card {
+        padding: 26px 18px 22px;
+    }
+
+    .auth-card h1 {
+        font-size: 27px;
+    }
+
+    .auth-tagline {
+        display: none;
+    }
 }
