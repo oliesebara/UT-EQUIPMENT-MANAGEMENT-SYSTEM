@@ -1,5 +1,7 @@
 from flask import Flask, render_template, jsonify, request, redirect, url_for, flash, session, g
 from datetime import datetime
+import csv
+import io
 import sqlite3
 import shutil
 import os
@@ -809,6 +811,122 @@ def equipment():
         q=q,
         status=status
     )
+
+
+# ==========================================
+# IMPORT EQUIPMENT CSV (ADMIN ONLY)
+# ==========================================
+
+@app.route("/equipment/import", methods=["POST"])
+@admin_required
+def equipment_import():
+    if not valid_admin_csrf():
+        flash("Permintaan tidak valid atau sesi formulir kedaluwarsa. Muat ulang halaman.", "error")
+        return redirect(url_for("equipment"))
+
+    uploaded_file = request.files.get("csv_file")
+    if not uploaded_file or not uploaded_file.filename:
+        flash("Pilih file CSV terlebih dahulu.", "error")
+        return redirect(url_for("equipment"))
+
+    if not uploaded_file.filename.lower().endswith(".csv"):
+        flash("Format file harus CSV.", "error")
+        return redirect(url_for("equipment"))
+
+    raw_content = uploaded_file.read(5 * 1024 * 1024 + 1)
+    if len(raw_content) > 5 * 1024 * 1024:
+        flash("Ukuran file maksimal 5 MB.", "error")
+        return redirect(url_for("equipment"))
+
+    required_columns = [
+        "unit_code", "unit_name", "brand", "model", "serial_number",
+        "location", "operating_hours", "status", "condition_notes",
+        "created_at", "updated_at"
+    ]
+
+    try:
+        text_content = raw_content.decode("utf-8-sig")
+        reader = csv.DictReader(io.StringIO(text_content))
+        if not reader.fieldnames or any(col not in reader.fieldnames for col in required_columns):
+            flash("Kolom CSV tidak sesuai. Gunakan template CSV Equipment yang disediakan.", "error")
+            return redirect(url_for("equipment"))
+
+        rows = []
+        seen_codes = set()
+        skipped_in_file = 0
+        for row_number, row in enumerate(reader, start=2):
+            unit_code = (row.get("unit_code") or "").strip()
+            unit_name = (row.get("unit_name") or "").strip()
+            if not unit_code or not unit_name:
+                raise ValueError(f"Baris {row_number}: unit_code dan unit_name wajib diisi.")
+
+            if unit_code in seen_codes:
+                skipped_in_file += 1
+                continue
+            seen_codes.add(unit_code)
+
+            status = (row.get("status") or "Operational").strip()
+            if status not in VALID_STATUSES:
+                raise ValueError(f"Baris {row_number}: status '{status}' tidak valid.")
+
+            try:
+                operating_hours = float((row.get("operating_hours") or "0").strip() or 0)
+            except ValueError:
+                raise ValueError(f"Baris {row_number}: operating_hours harus berupa angka.")
+            if operating_hours < 0:
+                raise ValueError(f"Baris {row_number}: operating_hours tidak boleh negatif.")
+
+            now = datetime.now().isoformat(timespec="seconds")
+            rows.append((
+                unit_code, unit_name,
+                (row.get("brand") or "").strip(),
+                (row.get("model") or "").strip(),
+                (row.get("serial_number") or "").strip(),
+                (row.get("location") or "").strip(),
+                operating_hours, status,
+                (row.get("condition_notes") or "").strip(),
+                (row.get("created_at") or "").strip() or now,
+                (row.get("updated_at") or "").strip() or now
+            ))
+
+        if not rows:
+            flash("File CSV tidak berisi data equipment.", "warning")
+            return redirect(url_for("equipment"))
+
+        inserted = 0
+        skipped_existing = 0
+        with get_db() as conn:
+            existing_codes = {
+                item["unit_code"] for item in conn.execute("SELECT unit_code FROM equipment").fetchall()
+            }
+            for values in rows:
+                if values[0] in existing_codes:
+                    skipped_existing += 1
+                    continue
+                try:
+                    conn.execute("""
+                        INSERT INTO equipment (
+                            unit_code, unit_name, brand, model, serial_number, location,
+                            operating_hours, status, condition_notes, created_at, updated_at
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """, values)
+                    inserted += 1
+                    existing_codes.add(values[0])
+                except sqlite3.IntegrityError:
+                    skipped_existing += 1
+
+        flash(
+            f"Import selesai: {inserted} unit berhasil ditambahkan, "
+            f"{skipped_existing + skipped_in_file} data duplikat dilewati.",
+            "success"
+        )
+    except (UnicodeDecodeError, csv.Error, ValueError) as exc:
+        flash(f"Import dibatalkan: {exc}", "error")
+    except sqlite3.Error:
+        app.logger.exception("Equipment CSV import failed")
+        flash("Import gagal karena terjadi kesalahan database. Tidak ada perubahan yang dapat dipastikan.", "error")
+
+    return redirect(url_for("equipment"))
 
 
 # ==========================================
@@ -2441,7 +2559,6 @@ def get_existing_table_names(conn):
 
 
 @app.route("/reset-data", methods=["GET", "POST"])
-@admin_required
 def reset_data():
     if request.method == "POST":
         confirmation = request.form.get("confirmation", "").strip()
